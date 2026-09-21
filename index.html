@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <title>Alyse Cho — Product Designer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: #FFFFFF; color: #0E0F10; font-family: 'Manrope', sans-serif; -webkit-font-smoothing: antialiased; }
+    a { color: #1A6E74; }
+    a:hover { color: #12565B; }
+    @media (max-width: 900px) {
+      #top { padding-top: 108px; }
+      [data-note-card] { display: none !important; }
+      #work { padding: 64px 5vw 72px; }
+      #contact { padding: 76px 5vw 88px; }
+    }
+    @media (max-width: 560px) {
+      #top { padding-top: 92px; }
+      nav > div > a { padding: 7px 10px; font-size: 11px; }
+      #work { padding: 46px 5vw 56px; }
+      #contact { padding: 58px 5vw 70px; gap: 20px; }
+      footer { flex-direction: column; align-items: flex-start; gap: 8px; }
+    }
+    #top, #top *, nav, nav * { cursor: none !important; }
+    @media (hover: none), (pointer: coarse) {
+      #work { cursor: auto; }
+      #top, #top *, nav, nav * { cursor: auto !important; }
+      [data-work-cursor] { display: none !important; }
+    }
+    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes noteUp { 0% { opacity: 0; transform: translate(0,0) rotate(-10deg) scale(.6); } 20% { opacity: 1; } 70% { opacity: 1; } 100% { opacity: 0; transform: translate(4px,-74px) rotate(10deg) scale(1.05); } }
+    @keyframes noteUpRight { 0% { opacity: 0; transform: translate(0,0) rotate(0deg) scale(.6); } 20% { opacity: 1; } 70% { opacity: 1; } 100% { opacity: 0; transform: translate(58px,-56px) rotate(22deg) scale(1.05); } }
+    @keyframes noteRight { 0% { opacity: 0; transform: translate(0,0) rotate(0deg) scale(.6); } 20% { opacity: 1; } 70% { opacity: 1; } 100% { opacity: 0; transform: translate(78px,-6px) rotate(30deg) scale(1.05); } }
+    @keyframes noteDownRight { 0% { opacity: 0; transform: translate(0,0) rotate(0deg) scale(.6); } 20% { opacity: 1; } 70% { opacity: 1; } 100% { opacity: 0; transform: translate(56px,50px) rotate(24deg) scale(1.05); } }
+    @keyframes noteDown { 0% { opacity: 0; transform: translate(0,0) rotate(8deg) scale(.6); } 20% { opacity: 1; } 70% { opacity: 1; } 100% { opacity: 0; transform: translate(-4px,72px) rotate(-12deg) scale(1.05); } }
+    @keyframes noteDownLeft { 0% { opacity: 0; transform: translate(0,0) rotate(0deg) scale(.6); } 20% { opacity: 1; } 70% { opacity: 1; } 100% { opacity: 0; transform: translate(-58px,52px) rotate(-26deg) scale(1.05); } }
+    @keyframes noteLeft { 0% { opacity: 0; transform: translate(0,0) rotate(0deg) scale(.6); } 20% { opacity: 1; } 70% { opacity: 1; } 100% { opacity: 0; transform: translate(-78px,-4px) rotate(-30deg) scale(1.05); } }
+    @keyframes noteUpLeft { 0% { opacity: 0; transform: translate(0,0) rotate(0deg) scale(.6); } 20% { opacity: 1; } 70% { opacity: 1; } 100% { opacity: 0; transform: translate(-56px,-54px) rotate(-20deg) scale(1.05); } }
+    @keyframes riseIn { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
+    @media (max-width: 940px) { [data-sticker] { display: none !important; } }
+    @keyframes floatY { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+    @keyframes markRise { from { opacity: 0; transform: translateY(0.42em) rotate(3deg); } to { opacity: 1; transform: translateY(0) rotate(0); } }
+    @keyframes caretBlink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { h1 span, [data-spin] { animation: none !important; } }
+  </style>
+</helmet>
+
+
+
+
+<nav onMouseEnter="{{ heroCursorOn }}" onMouseLeave="{{ heroCursorOff }}" style="position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 16px;padding:18px 5vw;background:rgba(255,255,255,0.85);backdrop-filter:blur(12px)">
+  <a href="#top" style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:17px;letter-spacing:-0.02em;color:#0E0F10;text-decoration:none">Alyse Cho</a>
+  <div style="display:flex;align-items:center;gap:8px;background:#E9E9E4;border:1px solid #DEDED9;border-radius:999px;padding:6px">
+    <a href="#work" style="font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:#63646A;text-decoration:none;padding:8px 16px;border-radius:999px;transition:background .3s ease,color .3s ease" style-hover="background:#0E0F10;color:#F2F2EF">Work</a>
+    <a href="about.html" style="font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:#63646A;text-decoration:none;padding:8px 16px;border-radius:999px;transition:background .3s ease,color .3s ease" style-hover="background:#0E0F10;color:#F2F2EF">About</a>
+    <a href="{{ resumeUrl }}" target="_blank" style="font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:#63646A;text-decoration:none;padding:8px 16px;border-radius:999px;transition:background .3s ease,color .3s ease" style-hover="background:#0E0F10;color:#F2F2EF">Résumé</a>
+  </div>
+</nav>
+
+<div ref="{{ heroCursorRef }}" aria-hidden="true" data-work-cursor="1" style="position:fixed;top:0;left:0;width:34px;height:34px;margin:-17px 0 0 -17px;-webkit-mask:url(&quot;data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Cpath%20d%3D%27M50%207L61%2038H94L67%2057L77%2090L50%2070L23%2090L33%2057L6%2038H39Z%27%20fill%3D%27black%27%20stroke%3D%27black%27%20stroke-width%3D%2714%27%20stroke-linejoin%3D%27round%27%20stroke-linecap%3D%27round%27%2F%3E%3C%2Fsvg%3E&quot;) center/contain no-repeat;mask:url(&quot;data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Cpath%20d%3D%27M50%207L61%2038H94L67%2057L77%2090L50%2070L23%2090L33%2057L6%2038H39Z%27%20fill%3D%27black%27%20stroke%3D%27black%27%20stroke-width%3D%2714%27%20stroke-linejoin%3D%27round%27%20stroke-linecap%3D%27round%27%2F%3E%3C%2Fsvg%3E&quot;) center/contain no-repeat;background:#3FA6AE;z-index:90;pointer-events:none;opacity:0;transition:opacity .3s ease;mix-blend-mode:multiply"></div>
+<div ref="{{ heroTrailRef }}" aria-hidden="true" data-work-cursor="1" style="position:fixed;inset:0;z-index:89;pointer-events:none"></div>
+<header id="top" onMouseEnter="{{ heroCursorOn }}" onMouseLeave="{{ heroCursorOff }}" style="position:relative;padding:130px 5vw 0;overflow:hidden">
+  <div aria-hidden="true" style="position:absolute;top:-180px;left:50%;width:900px;height:620px;margin-left:-450px;border-radius:50%;background:radial-gradient(circle at 50% 50%, rgba(125,211,216,0.48), transparent 70%);filter:blur(40px);pointer-events:none"></div>
+
+  <canvas ref="{{ dotsRef }}" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1"></canvas>
+
+  <div style="position:relative;z-index:2;max-width:1180px;margin:0 auto;display:flex;flex-direction:column;align-items:center;text-align:center">
+    <div style="display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:22px;width:100%">
+    <h1 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:clamp(28px,4.8vw,58px);line-height:1.08;letter-spacing:-0.035em;text-transform:uppercase;margin:0;flex:1 1 420px;min-width:0;max-width:760px;text-wrap:balance">
+      <span style="display:inline-block;color:#3B3C42;transition:color .45s ease;animation:riseIn .8s cubic-bezier(.22,.61,.36,1) 0s backwards">Product</span> <span style="display:inline-block;color:#3B3C42;transition:color .45s ease;animation:riseIn .8s cubic-bezier(.22,.61,.36,1) .05s backwards">Designer</span> <span style="display:inline-block;color:#3B3C42;transition:color .45s ease;animation:riseIn .8s cubic-bezier(.22,.61,.36,1) .1s backwards">with</span> <span style="display:inline-block;color:#3B3C42;transition:color .45s ease;animation:riseIn .8s cubic-bezier(.22,.61,.36,1) .15s backwards">a</span> <span style="display:inline-block;color:#3B3C42;transition:color .45s ease;animation:riseIn .8s cubic-bezier(.22,.61,.36,1) .2s backwards">love</span> <span style="display:inline-block;color:#3B3C42;transition:color .45s ease;animation:riseIn .8s cubic-bezier(.22,.61,.36,1) .25s backwards">for</span> <span onMouseEnter="{{ showCard }}" onMouseLeave="{{ hideCard }}" style="display:inline-block;color:#0E0F10;cursor:help;border-bottom:2px solid rgba(26,110,116,0.6);animation:riseIn .8s cubic-bezier(.22,.61,.36,1) .3s backwards">visual craft,</span> <span style="display:inline-block;color:#3B3C42;transition:color .45s ease;animation:riseIn .8s cubic-bezier(.22,.61,.36,1) .35s backwards">building</span> <span style="display:inline-block;color:#3B3C42;transition:color .45s ease;animation:riseIn .8s cubic-bezier(.22,.61,.36,1) .4s backwards">digital</span> <span style="display:inline-block;color:#3B3C42;transition:color .45s ease;animation:riseIn .8s cubic-bezier(.22,.61,.36,1) .45s backwards">tools</span> <span style="display:inline-block;color:#3B3C42;transition:color .45s ease;animation:riseIn .8s cubic-bezier(.22,.61,.36,1) .5s backwards">and</span> <span style="display:inline-block;color:#3B3C42;transition:color .45s ease;animation:riseIn .8s cubic-bezier(.22,.61,.36,1) .55s backwards">products</span> <span style="display:inline-block;color:#3B3C42;transition:color .45s ease;animation:riseIn .8s cubic-bezier(.22,.61,.36,1) .6s backwards">that</span> <span style="display:inline-block;color:#3B3C42;transition:color .45s ease;animation:riseIn .8s cubic-bezier(.22,.61,.36,1) .65s backwards">keep</span> <span style="display:inline-block;color:#3B3C42;transition:color .45s ease;animation:riseIn .8s cubic-bezier(.22,.61,.36,1) .7s backwards">users</span> <span style="display:inline-block;color:#3B3C42;transform-origin:50% 60%;transition:color .35s ease,transform .35s cubic-bezier(.34,1.56,.64,1),text-shadow .35s ease;animation:riseIn .8s cubic-bezier(.22,.61,.36,1) .75s backwards" style-hover="color:#1A6E74;transform:scale(1.12);text-shadow:0 10px 22px rgba(26,110,116,0.38),0 2px 4px rgba(14,15,16,0.18)">engaged,</span> <span style="display:inline-block;color:#3B3C42;transform-origin:50% 60%;transition:color .35s ease,transform .35s cubic-bezier(.34,1.56,.64,1),text-shadow .35s ease;animation:riseIn .8s cubic-bezier(.22,.61,.36,1) .8s backwards" style-hover="color:#1A6E74;transform:scale(1.12);text-shadow:0 10px 22px rgba(26,110,116,0.38),0 2px 4px rgba(14,15,16,0.18)">entertained,</span> <span style="display:inline-block;color:#3B3C42;transition:color .45s ease;animation:riseIn .8s cubic-bezier(.22,.61,.36,1) .85s backwards">and</span> <span style="display:inline-block;color:#3B3C42;transform-origin:50% 60%;transition:color .35s ease,transform .35s cubic-bezier(.34,1.56,.64,1),text-shadow .35s ease;animation:riseIn .8s cubic-bezier(.22,.61,.36,1) .9s backwards" style-hover="color:#1A6E74;transform:scale(1.12);text-shadow:0 10px 22px rgba(26,110,116,0.38),0 2px 4px rgba(14,15,16,0.18)">coming</span> <span style="display:inline-block;color:#3B3C42;transform-origin:50% 60%;transition:color .35s ease,transform .35s cubic-bezier(.34,1.56,.64,1),text-shadow .35s ease;animation:riseIn .8s cubic-bezier(.22,.61,.36,1) .95s backwards" style-hover="color:#1A6E74;transform:scale(1.12);text-shadow:0 10px 22px rgba(26,110,116,0.38),0 2px 4px rgba(14,15,16,0.18)">back.</span>
+    </h1>
+    </div>
+
+    <p style="font-family:'Manrope',sans-serif;font-size:16px;line-height:1.5;color:#63646A;margin:30px 0 0">4th year Design @ UC Davis</p>
+
+    <div style="display:flex;align-items:center;gap:10px;padding:8px 18px;border:1px solid #DEDED9;border-radius:999px;margin-top:18px">
+      <span style="width:6px;height:6px;border-radius:50%;background:#1A6E74;flex-shrink:0"></span>
+      <span style="font-family:'Space Grotesk',sans-serif;font-size:11px;font-weight:500;letter-spacing:0.16em;text-transform:uppercase;color:#63646A">Open to internships and full time roles in 2027 in Tech and Entertainment</span>
+    </div>
+
+
+    <div aria-hidden="true" data-note-card="1" style="position:absolute;left:50%;top:150px;width:280px;margin-left:170px;z-index:6;pointer-events:none;opacity:{{ cardOpacity }};transform:rotate(5deg) translateY({{ cardShift }}px) scale({{ cardScale }});transition:opacity .4s ease,transform .5s cubic-bezier(.22,.61,.36,1)">
+      <div style="background:#F2E68A;color:#0E0F10;padding:20px 22px 22px;border-radius:14px;box-shadow:0 24px 56px -22px rgba(20,20,18,0.22)">
+        <div style="font-family:'Space Grotesk',sans-serif;font-size:10px;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;color:#4A4633;margin-bottom:10px">Designer's note</div>
+        <div style="font-family:'Manrope',sans-serif;font-size:14px;line-height:1.55">Translation: Yes, I obsess over the <strong>small interactions</strong> that make something feel alive – then prototype until it clicks.</div>
+      </div>
+    </div>
+
+    <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap;justify-content:center;margin-top:46px">
+      <a href="#work" style="font-family:'Manrope',sans-serif;font-weight:600;font-size:15px;background:#7DD3D8;color:#0E0F10;padding:15px 30px;border-radius:999px;text-decoration:none;display:inline-flex;align-items:center;gap:10px;transition:transform .4s cubic-bezier(.22,.61,.36,1)" style-hover="transform:translateY(-3px)">View Projects <span style="display:inline-block;font-size:16px;line-height:1">↓</span></a>
+      <a href="mailto:{{ contactEmail }}" style="font-family:'Manrope',sans-serif;font-weight:600;font-size:15px;color:#0E0F10;border:1px solid #D2D2CC;padding:15px 30px;border-radius:999px;text-decoration:none;transition:border-color .3s ease" style-hover="border-color:#1A6E74">Get in touch</a>
+    </div>
+
+    <div style="display:flex;align-items:center;gap:22px;margin:52px 0 0;padding:14px 26px 14px 14px;background:#E9E9E4;border:1px solid #DEDED9;border-radius:20px">
+      <button onClick="{{ togglePlay }}" onMouseEnter="{{ notesOn }}" onMouseLeave="{{ notesOff }}" aria-label="Play" data-spin="1" style="position:relative;width:78px;height:78px;border-radius:50%;border:none;flex-shrink:0;cursor:pointer;background:radial-gradient(circle at 50% 50%, #2A2B2E 0 22%, #101113 22.5% 100%);box-shadow:inset 0 0 0 1px #313236;animation:spin 5s linear infinite;animation-play-state:{{ discState }}">
+        <span style="position:absolute;inset:0;border-radius:50%;background:repeating-radial-gradient(circle at 50% 50%, rgba(255,255,255,0.06) 0 1px, transparent 1px 4px)"></span>
+        <span style="position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:#7DD3D8;color:#0E0F10;display:flex;align-items:center;justify-content:center;font-size:10px">{{ playIcon }}</span>
+        <sc-if value="{{ notesVisible }}" hint-placeholder-val="{{ false }}">
+          <span aria-hidden="true" style="position:absolute;left:50%;top:50%;margin:-9px 0 0 -6px;font-family:'Space Grotesk',sans-serif;font-size:16px;color:#1A6E74;pointer-events:none;animation:noteUp 1.6s ease-out infinite">♪</span>
+          <span aria-hidden="true" style="position:absolute;left:50%;top:50%;margin:-9px 0 0 -6px;font-family:'Space Grotesk',sans-serif;font-size:13px;color:#4B8F94;pointer-events:none;animation:noteUpRight 1.75s ease-out .2s infinite">♫</span>
+          <span aria-hidden="true" style="position:absolute;left:50%;top:50%;margin:-9px 0 0 -6px;font-family:'Space Grotesk',sans-serif;font-size:11px;color:#1A6E74;pointer-events:none;animation:noteRight 1.65s ease-out .4s infinite">♩</span>
+          <span aria-hidden="true" style="position:absolute;left:50%;top:50%;margin:-9px 0 0 -6px;font-family:'Space Grotesk',sans-serif;font-size:14px;color:#1A6E74;pointer-events:none;animation:noteDownRight 1.85s ease-out .6s infinite">♪</span>
+          <span aria-hidden="true" style="position:absolute;left:50%;top:50%;margin:-9px 0 0 -6px;font-family:'Space Grotesk',sans-serif;font-size:12px;color:#4B8F94;pointer-events:none;animation:noteDown 1.7s ease-out .8s infinite">♫</span>
+          <span aria-hidden="true" style="position:absolute;left:50%;top:50%;margin:-9px 0 0 -6px;font-family:'Space Grotesk',sans-serif;font-size:15px;color:#1A6E74;pointer-events:none;animation:noteDownLeft 1.6s ease-out 1s infinite">♩</span>
+          <span aria-hidden="true" style="position:absolute;left:50%;top:50%;margin:-9px 0 0 -6px;font-family:'Space Grotesk',sans-serif;font-size:12px;color:#1A6E74;pointer-events:none;animation:noteLeft 1.8s ease-out 1.2s infinite">♪</span>
+          <span aria-hidden="true" style="position:absolute;left:50%;top:50%;margin:-9px 0 0 -6px;font-family:'Space Grotesk',sans-serif;font-size:14px;color:#4B8F94;pointer-events:none;animation:noteUpLeft 1.7s ease-out 1.4s infinite">♫</span>
+        </sc-if>
+      </button>
+      <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-start">
+        <span style="font-family:'Space Grotesk',sans-serif;font-size:10px;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;color:#1A6E74">{{ playerState }}</span>
+        <span style="font-family:'Manrope',sans-serif;font-size:15px;font-weight:600;color:#0E0F10">{{ trackName }}</span>
+        <div style="width:min(220px,100%);height:3px;border-radius:2px;background:#DCDCD7;overflow:hidden">
+          <div ref="{{ barRef }}" style="height:100%;width:{{ progress }}%;background:#1A6E74"></div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:{{ embedGap }}px;width:100%;max-width:520px;max-height:{{ embedMax }}px;border-radius:12px;overflow:hidden;border:1px solid #DEDED9;border-width:{{ embedBorder }}px;transition:max-height .5s cubic-bezier(.22,.61,.36,1),margin-top .5s ease">
+      <div ref="{{ embedRef }}"></div>
+    </div>
+  </div>
+
+  <div aria-hidden="true" style="margin-top:70px;padding:14px 0;border-top:1px solid #E2E2DD;border-bottom:1px solid #E2E2DD;overflow:hidden">
+    <div style="display:flex;width:max-content;animation:marquee 34s linear infinite">
+      <span style="font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:500;letter-spacing:0.2em;text-transform:uppercase;color:#5F6066">Product design · Prototyping · Motion · Visual systems · Entertainment · Social · Product design · Prototyping · Motion · Visual systems · Entertainment · Social ·&nbsp;</span>
+      <span style="font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:500;letter-spacing:0.2em;text-transform:uppercase;color:#5F6066">Product design · Prototyping · Motion · Visual systems · Entertainment · Social · Product design · Prototyping · Motion · Visual systems · Entertainment · Social ·&nbsp;</span>
+    </div>
+  </div>
+</header>
+
+<div aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;opacity:0.01;pointer-events:none;left:-9999px"><img src="./goodreads-demo.gif" alt=""><img src="./dicircle-demo.gif" alt=""></div>
+<div ref="{{ workCursorRef }}" aria-hidden="true" data-work-cursor="1" style="position:fixed;top:0;left:0;z-index:95;pointer-events:none;opacity:0;display:flex;align-items:center;justify-content:center;width:1px;height:1px;margin:-0.5px 0 0 -0.5px;border-radius:999px;background:#7DD3D8;transition:opacity .35s ease,width .35s cubic-bezier(.22,.61,.36,1),height .35s cubic-bezier(.22,.61,.36,1),margin .35s cubic-bezier(.22,.61,.36,1)"><span ref="{{ workCursorLabelRef }}" style="font-family:'Space Grotesk',sans-serif;font-size:10px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:#0E0F10;white-space:nowrap;opacity:0;transition:opacity .25s ease">View case study</span></div>
+<section id="work" onMouseEnter="{{ workCursorOn }}" onMouseLeave="{{ workCursorOff }}" style="padding:90px 5vw 110px;max-width:1180px;margin:0 auto;cursor:none">
+  <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:16px;margin-bottom:20px">
+    <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:clamp(22px,3vw,30px);letter-spacing:-0.02em;text-transform:uppercase;margin:0;color:#0E0F10">Featured Works</h2>
+    <span style="font-family:'Space Grotesk',sans-serif;font-size:11px;font-weight:500;letter-spacing:0.16em;text-transform:uppercase;color:#5F6066">3&nbsp;SELECTED</span>
+  </div>
+
+  <a href="goodreads.html" style="display:flex;flex-wrap:wrap;align-items:center;gap:14px 34px;text-decoration:none;color:inherit;padding:20px;border:1px solid #E2E2DD;border-radius:16px;background:#FFFFFF;transition:background .35s ease,border-color .35s ease,transform .45s cubic-bezier(.22,.61,.36,1)" style-hover="background:#F7F7F4;border-color:#D2D2CC;transform:translateY(-4px)">
+      <div style="flex: 1 1 300px; min-width: 0; overflow: hidden; border-radius: 11px; border: 1px solid #BFB9A9; aspect-ratio: 16/10; background: url(&quot;./ux-mockups-1--mtuph6hj-lan2.png&quot;) center / contain no-repeat; position: relative; z-index: 2; transition: transform .5s cubic-bezier(.22,.61,.36,1), box-shadow .5s ease" style-hover="transform:scale(1.08);box-shadow:0 28px 60px -26px rgba(20,20,18,0.3)">
+        <div style="position:absolute;inset:0;opacity:0;transition:opacity .4s ease;background:#FFFFFF url(&quot;./goodreads-demo.gif&quot;) center / contain no-repeat;transform:translateZ(0);backface-visibility:hidden;will-change:opacity" style-hover="opacity:1"></div>
+      </div>
+      <div style="flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:12px">
+        <div style="display:flex;align-items:center;gap:14px">
+          
+          <span style="font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:500;letter-spacing:0.12em;color:#5F6066">May 2025</span>
+        </div>
+        <h3 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:clamp(20px,2.2vw,26px);line-height:1.2;letter-spacing:-0.02em;margin:0;color:#0E0F10">Redesigning GoodReads' navigation and social features to reduce user drop-off.</h3>
+        <p style="font-family:'Manrope',sans-serif;font-size:14px;line-height:1.6;color:#5C5D63;margin:0">Improved book discovery and community engagement by surveying 20 users, driving an 80% increase in user navigation.</p>
+        <p style="font-family: 'Manrope',sans-serif; font-size: 14px; line-height: 1.6; color: #5C5D63; margin: 0; font-weight: 600">GoodReads <span style="font-size:30px;line-height:0;position:relative;top:5px;color:#A9A9A2;margin:0 3px">·</span> Design Interactive</p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:2px">
+          <span style="font-family:'Space Grotesk',sans-serif;font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#12565B;background:#DFF3F4;border:1px solid #A9DDE0;border-radius:999px;padding:8px 15px">Mobile</span>
+          <span style="font-family:'Space Grotesk',sans-serif;font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#12565B;background:#DFF3F4;border:1px solid #A9DDE0;border-radius:999px;padding:8px 15px">Social &amp; Community</span>
+        </div>
+      </div>
+    </a><div style="display:flex;flex-direction:column;gap:18px;margin-top:28px">
+    <a href="di-circle.html" style="display:flex;flex-wrap:wrap;align-items:center;gap:14px 34px;text-decoration:none;color:inherit;padding:20px;border:1px solid #E2E2DD;border-radius:16px;background:#FFFFFF;transition:background .35s ease,border-color .35s ease,transform .45s cubic-bezier(.22,.61,.36,1)" style-hover="background:#F7F7F4;border-color:#D2D2CC;transform:translateY(-4px)">
+      <div style="flex: 1 1 300px; min-width: 0; overflow: hidden; border-radius: 10px; border: 1px solid #BFB9A9; aspect-ratio: 16/10; background: url(&quot;./ux-mockups-2--mtuuw83l-t3al.png&quot;) center / cover no-repeat; position: relative; z-index: 2; transition: transform .5s cubic-bezier(.22,.61,.36,1),box-shadow .5s ease" style-hover="transform:scale(1.08);box-shadow:0 28px 60px -26px rgba(20,20,18,0.3)">
+        <div style="position:absolute;inset:0;opacity:0;transition:opacity .4s ease;background:#FFFFFF url(&quot;./dicircle-demo.gif&quot;) center / contain no-repeat;transform:translateZ(0);backface-visibility:hidden;will-change:opacity" style-hover="opacity:1"></div>
+      </div>
+      <div style="flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:12px">
+        <div style="display:flex;align-items:center;gap:14px">
+          
+          <span style="font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:500;letter-spacing:0.12em;color:#5F6066">December 2025</span>
+        </div>
+        <h3 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:clamp(20px,2.2vw,26px);line-height:1.2;letter-spacing:-0.02em;margin:0;color:#0E0F10;text-wrap:pretty">Reducing friction of professional networking for design students through a community-first platform.</h3>
+        <p style="font-family:'Manrope',sans-serif;font-size:14px;line-height:1.6;color:#5C5D63;margin:0">Designed a collaborative, community forum that encourages meaningful conversations, informed by 6 usability testing sessions with design students.</p>
+        <p style="font-family: 'Manrope',sans-serif; font-size: 14px; line-height: 1.6; color: #5C5D63; margin: 0; font-weight: 600">DI Circle <span style="font-size:30px;line-height:0;position:relative;top:5px;color:#A9A9A2;margin:0 3px">·</span> Design Interactive</p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:2px">
+          <span style="font-family:'Space Grotesk',sans-serif;font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#12565B;background:#DFF3F4;border:1px solid #A9DDE0;border-radius:999px;padding:8px 15px">Desktop</span>
+          <span style="font-family:'Space Grotesk',sans-serif;font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#12565B;background:#DFF3F4;border:1px solid #A9DDE0;border-radius:999px;padding:8px 15px">SaaS</span>
+        </div>
+      </div>
+    </a>
+    <a href="queer-arts.html" data-cursor-label="Coming soon" style="display:flex;flex-wrap:wrap;align-items:center;gap:14px 34px;text-decoration:none;color:inherit;padding:20px;border:1px solid #E2E2DD;border-radius:16px;background:#FFFFFF;transition:background .35s ease,border-color .35s ease,transform .45s cubic-bezier(.22,.61,.36,1)" style-hover="background:#F7F7F4;border-color:#D2D2CC;transform:translateY(-4px)">
+      <div style="flex:1 1 300px;min-width:0;overflow:hidden;border-radius:10px;border:1px solid #BFB9A9;aspect-ratio:16/10;background:#F4F4F1;position:relative;z-index:2;transition:transform .5s cubic-bezier(.22,.61,.36,1),box-shadow .5s ease" style-hover="transform:scale(1.08);box-shadow:0 28px 60px -26px rgba(20,20,18,0.3)" onMouseEnter="{{ playQac }}" onMouseLeave="{{ stopQac }}">
+        <div style="position: absolute; inset: 0; background: url(&quot;./mac---chrome---light-3--mtv231j4-mqnq.png&quot;) center / contain no-repeat"></div>
+        <div style="position:absolute;inset:0;opacity:0;transition:opacity .4s ease;background:#FFFFFF;transform:translateZ(0);backface-visibility:hidden;will-change:opacity" style-hover="opacity:1"><video ref="{{ qacVideoRef }}" src="./qac-demo.mp4" poster="./qac-hover.png" loop="{{ true }}" muted="{{ true }}" playsInline="{{ true }}" preload="auto" style="width:100%;height:100%;objectFit:cover;objectPosition:center top;display:block;transform:scale(1.06);transformOrigin:center top"></video></div>
+      </div>
+      <div style="flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:12px">
+        <div style="display:flex;align-items:center;gap:14px">
+          <span style="font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:500;letter-spacing:0.12em;color:#5F6066">March 2026</span>
+        </div>
+        <h3 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:clamp(20px,2.2vw,26px);line-height:1.2;letter-spacing:-0.02em;margin:0;color:#0E0F10">Increasing membership and visibility for Queer Arts Center through a modernized, accessible website.</h3>
+        <p style="font-family:'Manrope',sans-serif;font-size:14px;line-height:1.6;color:#5C5D63;margin:0">Restructured QAC's “About Us” page, improving visual hierarchy and information architecture using clear CTAs and a cleaner design system.</p>
+        <p style="font-family: 'Manrope',sans-serif; font-size: 14px; line-height: 1.6; color: #5C5D63; margin: 0; font-weight: 600">Queer Arts Center via All Things Design</p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:2px">
+          <span style="font-family:'Space Grotesk',sans-serif;font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#12565B;background:#DFF3F4;border:1px solid #A9DDE0;border-radius:999px;padding:8px 15px">E-Commerce</span><span style="font-family:'Space Grotesk',sans-serif;font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#12565B;background:#DFF3F4;border:1px solid #A9DDE0;border-radius:999px;padding:8px 15px">Internship</span>
+          
+        </div>
+      </div>
+    </a>
+    
+    
+  </div>
+</section>
+
+<section id="contact" ref="{{ revealRef }}" style="margin-top:20px;border-top:1px solid #E2E2DD;background:#FFFFFF;overflow:hidden">
+  <div style="position:relative;max-width:1180px;margin:0 auto;padding:112px 5vw 0;display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:22px;min-height:clamp(0px,calc((100vw - 940px) * 1000),440px)">
+  <div data-sticker="" data-drag="1" style="position:absolute;touch-action:none;cursor:grab;top:52px;right:2%;animation:floatY 6s ease-in-out .2s infinite">
+    <div style="transform:rotate(6deg);transition:transform .4s cubic-bezier(.34,1.56,.64,1),box-shadow .35s ease;background:#0E0F10;border-radius:20px;padding:18px 22px;box-shadow:0 10px 30px rgba(14,15,16,0.12)" style-hover="transform:rotate(0deg) scale(1.07);box-shadow:0 20px 46px rgba(26,110,116,0.28)">
+      <div style="font-family:'Manrope',sans-serif;font-size:10px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:#7DD3D8">Top tool of 2026</div>
+      <div style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:34px;line-height:1;letter-spacing:-0.03em;color:#F2F2EF;margin-top:8px">Figma</div>
+      <div style="display:flex;align-items:flex-end;gap:3px;height:20px;margin-top:12px">
+        <span style="width:4px;height:40%;background:#7DD3D8;border-radius:2px"></span>
+        <span style="width:4px;height:85%;background:#7DD3D8;border-radius:2px"></span>
+        <span style="width:4px;height:55%;background:#7DD3D8;border-radius:2px"></span>
+        <span style="width:4px;height:100%;background:#7DD3D8;border-radius:2px"></span>
+        <span style="width:4px;height:30%;background:#7DD3D8;border-radius:2px"></span>
+      </div>
+    </div>
+  </div>
+
+    <div data-sticker="" data-drag="1" style="position:absolute;touch-action:none;cursor:grab;top:104px;right:30%;animation:floatY 5.6s ease-in-out 0.6s infinite">
+      <div style="transform:rotate(-8deg);transition:transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .35s ease;background:#7DD3D8;border:1px solid rgba(26,110,116,0.3);border-radius:18px;padding:16px 20px;box-shadow:0 8px 24px rgba(14,15,16,0.07)" style-hover="transform:rotate(0deg) scale(1.07);box-shadow:0 18px 40px rgba(26,110,116,0.22)">
+        <div style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:44px;line-height:0.9;letter-spacing:-0.04em;color:#0E0F10">3</div>
+        <div style="font-family:'Manrope',sans-serif;font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:rgba(14,15,16,0.65);margin-top:6px">Projects built</div>
+      </div>
+    </div>
+
+    <div data-sticker="" data-drag="1" style="position:absolute;touch-action:none;cursor:grab;top:212px;right:8%;animation:floatY 6.1s ease-in-out 1.1s infinite">
+      <div style="transform:rotate(7deg);transition:transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .35s ease;background:#FFD166;border:1px solid rgba(14,15,16,0.14);border-radius:18px;padding:16px 20px;box-shadow:0 8px 24px rgba(14,15,16,0.07)" style-hover="transform:rotate(0deg) scale(1.07);box-shadow:0 18px 40px rgba(26,110,116,0.22)">
+        <div style="font-family:'Manrope',sans-serif;font-size:10px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:rgba(14,15,16,0.6)">2025 award</div>
+        <div style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:24px;line-height:1.05;letter-spacing:-0.03em;color:#0E0F10;margin-top:6px">Audience<br>Choice</div>
+      </div>
+    </div>
+
+    <div data-sticker="" data-drag="1" style="position:absolute;touch-action:none;cursor:grab;top:288px;right:26%;animation:floatY 5.35s ease-in-out 0.35s infinite">
+      <div style="transform:rotate(-5deg);transition:transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .35s ease;background:#FFFFFF;border:1px solid #E2E2DD;border-radius:18px;padding:16px 20px;box-shadow:0 8px 24px rgba(14,15,16,0.07)" style-hover="transform:rotate(0deg) scale(1.07);box-shadow:0 18px 40px rgba(26,110,116,0.22)">
+        <div style="font-family:'Manrope',sans-serif;font-size:10px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:rgba(14,15,16,0.5)">Top genre</div>
+        <div style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:20px;line-height:1.1;letter-spacing:-0.025em;color:#0E0F10;margin-top:6px">Community-first<br/>design</div>
+        <div style="display:flex;gap:6px;margin-top:12px">
+          <span style="font-family:'Manrope',sans-serif;font-size:9px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#F2F2EF;background:#1A6E74;padding:4px 9px;border-radius:999px">Accessible</span>
+          <span style="font-family:'Manrope',sans-serif;font-size:9px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#F2F2EF;background:#1A6E74;padding:4px 9px;border-radius:999px">Inclusive</span>
+        </div>
+      </div>
+    </div>
+
+
+
+    <h2 data-reveal="1" style="position:relative;z-index:2;pointer-events:none;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:clamp(26px,4.4vw,54px);letter-spacing:-0.04em;line-height:1.04;margin:0;color:#0E0F10;max-width:14ch;animation:riseIn .85s cubic-bezier(.22,.61,.36,1) .12s backwards;animation-play-state:paused">That's a wrap. Let's make <span style="color:#1A6E74">{{ typedPhrase }}</span><span style="display:inline-block;width:0.06em;height:0.82em;background:#1A6E74;vertical-align:-0.06em;margin-left:0.06em;animation:caretBlink 1s step-end infinite"></span></h2>
+
+    <div data-reveal="1" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:10px;animation:riseIn .85s cubic-bezier(.22,.61,.36,1) .54s backwards;animation-play-state:paused">
+      <a href="mailto:{{ contactEmail }}" style="font-family:'Manrope',sans-serif;font-size:14px;font-weight:600;color:#F2F2EF;background:#0E0F10;padding:14px 26px;border-radius:999px;text-decoration:none;transition:background .3s ease" style-hover="background:#1A6E74">Email me</a>
+      <a href="{{ linkedinUrl }}" target="_blank" style="font-family:'Manrope',sans-serif;font-size:14px;font-weight:600;color:#0E0F10;border:1px solid rgba(14,15,16,0.3);padding:14px 26px;border-radius:999px;text-decoration:none;transition:border-color .3s ease,color .3s ease" style-hover="border-color:#1A6E74;color:#1A6E74">LinkedIn</a>
+    </div>
+  </div>
+
+  <div style="max-width:1180px;margin:0 auto;padding:56px 5vw 84px">
+    <p style="font-family:'Manrope',sans-serif;font-size:13px;line-height:1.7;color:rgba(14,15,16,0.6);margin:0">Off the clock — songwriting, exploring new cities, and creating an unreasonable number of playlists. <a href="about.html" style="color:#1A6E74;text-decoration:none;border-bottom:1px solid rgba(26,110,116,0.45)">More on the about page</a>.</p>
+  </div>
+
+</section>
+
+<footer style="background:#FFFFFF;border-top:1px solid rgba(14,15,16,0.12);padding:20px 5vw 26px">
+  <div style="max-width:1180px;margin:0 auto;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px">
+    <span style="font-family:'Manrope',sans-serif;font-size:12px;color:rgba(14,15,16,0.55)">© 2026 Alyse Cho</span>
+    <span style="font-family:'Manrope',sans-serif;font-size:12px;color:rgba(14,15,16,0.55)">Based in Los Angeles · Built by me, fueled by Spotify on loop</span>
+  </div>
+</footer>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;contactEmail&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;alysecho621@gmail.com&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Contact&quot;},&quot;linkedinUrl&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;https://linkedin.com/in/alysecho&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Contact&quot;},&quot;resumeUrl&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;https://drive.google.com/file/d/1c5QPvV_1axU1oct-uqpTIAOFBYlma1Na/view?usp=sharing&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Contact&quot;},&quot;spotifyEmbedUrl&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;https://open.spotify.com/embed/track/3i1GK7mvegGCBdZgAd6LLf&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Player&quot;},&quot;trackName&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;On repeat while designing&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Player&quot;},&quot;clipCaption&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;DI.Circle — community browsing&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Prototype clip&quot;}}">
+class Component extends DCLogic {
+  state = { cardOn: false, playing: false, progress: 0, opened: false, notes: false, wordIx: 0, typed: '' };
+
+  typePhrases = ['something people feel.', 'something worth talking about.', 'the next one together.'];
+  startTyping() {
+    let p = 0, i = 0, deleting = false;
+    const tick = () => {
+      const full = this.typePhrases[p];
+      i += deleting ? -1 : 1;
+      this.setState({ typed: full.slice(0, i) });
+      let wait = deleting ? 38 : 68;
+      if (!deleting && i === full.length) { deleting = true; wait = 1900; }
+      else if (deleting && i === 0) { deleting = false; p = (p + 1) % this.typePhrases.length; wait = 340; }
+      this._typeT = setTimeout(tick, wait);
+    };
+    this._typeT = setTimeout(tick, 600);
+  }
+
+  notesOn = () => { if (this._parkDots) this._parkDots(); this.setState({ notes: true }); };
+  notesOff = () => this.setState({ notes: false });
+
+  showCard = () => this.setState({ cardOn: true });
+  hideCard = () => this.setState({ cardOn: false });
+
+  embedRef = React.createRef();
+
+  trackUri() {
+    const url = (this.props.spotifyEmbedUrl || 'https://open.spotify.com/embed/track/3i1GK7mvegGCBdZgAd6LLf').trim();
+    const m = url.match(/(?:embed\/)?(track|episode|album|playlist)\/([A-Za-z0-9]+)/);
+    return m ? 'spotify:' + m[1] + ':' + m[2] : 'spotify:track:3i1GK7mvegGCBdZgAd6LLf';
+  }
+
+  initSpotify() {
+    const build = API => {
+      if (this._ctrl || !this.embedRef.current) return;
+      API.createController(this.embedRef.current, { uri: this.trackUri(), width: '100%', height: 152 }, ctrl => {
+        this._ctrl = ctrl;
+        ctrl.addListener('playback_update', e => {
+          const d = (e && e.data) || {};
+          const dur = d.duration || 0;
+          clearTimeout(this._playWatch);
+          this._wantOn = !d.isPaused;
+          this._pos = d.position || 0;
+          this._dur = dur;
+          this._posAt = performance.now();
+          this.setState({
+            playing: !d.isPaused,
+            progress: dur ? Math.min(100, (d.position / dur) * 100) : 0
+          });
+          this.runBar();
+        });
+        if (this._wantPlay) { this._wantPlay = false; ctrl.play(); }
+      });
+    };
+    if (window.__spotifyIframeAPI) return build(window.__spotifyIframeAPI);
+    const prev = window.onSpotifyIframeApiReady;
+    window.onSpotifyIframeApiReady = API => {
+      window.__spotifyIframeAPI = API;
+      if (typeof prev === 'function') prev(API);
+      build(API);
+    };
+    if (!document.querySelector('script[data-spotify-api]')) {
+      const sc = document.createElement('script');
+      sc.src = 'https://open.spotify.com/embed/iframe-api/v1';
+      sc.async = true;
+      sc.setAttribute('data-spotify-api', '1');
+      document.head.appendChild(sc);
+    }
+  }
+
+  barRef = React.createRef();
+
+  runBar() {
+    cancelAnimationFrame(this._barRaf);
+    const step = () => {
+      const bar = this.barRef.current;
+      if (bar && this._dur) {
+        const pos = this.state.playing ? this._pos + (performance.now() - this._posAt) : this._pos;
+        bar.style.width = Math.max(0, Math.min(100, (pos / this._dur) * 100)) + '%';
+      }
+      if (this.state.playing) this._barRaf = requestAnimationFrame(step);
+    };
+    step();
+  }
+
+  togglePlay = () => {
+    const next = !this._wantOn;
+    this._wantOn = next;
+    this.setState({ playing: next, opened: next, progress: next ? 0 : this.state.progress });
+    if (next) { this._pos = 0; this._posAt = performance.now(); }
+    else if (this.barRef.current) { cancelAnimationFrame(this._barRaf); }
+    clearTimeout(this._playWatch);
+    if (this._ctrl) {
+      if (next) { try { this._ctrl.seek(0); } catch (err) {} this._ctrl.play(); }
+      else this._ctrl.pause();
+    } else if (next) { this._wantPlay = true; }
+    if (next) {
+      this._playWatch = setTimeout(() => this.setState({ playing: false }), 1500);
+    }
+  };
+
+  dotsRef = React.createRef();
+
+  heroTrailRef = React.createRef();
+
+  startHeroTrail() {
+    const host = this.heroTrailRef.current;
+    if (!host || window.matchMedia('(hover: none), (pointer: coarse)').matches) return;
+    this._hTrail = [];
+    for (let i = 0; i < 5; i++) {
+      const s = 24 - i * 3.2;
+      const d = document.createElement('div');
+      d.style.cssText = 'position:fixed;top:0;left:0;width:' + s + 'px;height:' + s + 'px;margin:' + (-s / 2) + 'px 0 0 ' + (-s / 2) + 'px;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Cpath%20d%3D%27M50%207L61%2038H94L67%2057L77%2090L50%2070L23%2090L33%2057L6%2038H39Z%27%20fill%3D%27black%27%20stroke%3D%27black%27%20stroke-width%3D%2714%27%20stroke-linejoin%3D%27round%27%20stroke-linecap%3D%27round%27%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Cpath%20d%3D%27M50%207L61%2038H94L67%2057L77%2090L50%2070L23%2090L33%2057L6%2038H39Z%27%20fill%3D%27black%27%20stroke%3D%27black%27%20stroke-width%3D%2714%27%20stroke-linejoin%3D%27round%27%20stroke-linecap%3D%27round%27%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;background:#3FA6AE;opacity:0;mix-blend-mode:multiply;transition:opacity .3s ease';
+      host.appendChild(d);
+      this._hTrail.push({ el: d, x: null, y: null, ease: 0.15 - i * 0.021, alpha: 0.28 - i * 0.05 });
+    }
+  }
+
+  componentDidMount() { this.startDots(); this.initSpotify(); setTimeout(() => this.startHeroTrail(), 60); }
+
+  startDots() {
+    const cv = this.dotsRef.current;
+    if (!cv) { this._retry = requestAnimationFrame(() => this.startDots()); return; }
+    const host = cv.parentElement;
+    const ctx = cv.getContext('2d');
+    const dots = [];
+    let w = 0, h = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const mouse = { x: -9999, y: -9999 };
+
+    const seed = () => {
+      dots.length = 0;
+      const n = Math.min(520, Math.max(120, Math.round((w * h) / 3400)));
+      for (let i = 0; i < n; i++) {
+        const x = Math.random() * w, y = Math.random() * h;
+        dots.push({
+          x, y, hx: x, hy: y, vx: 0, vy: 0,
+          r: 1.6 + Math.random() * 4.6,
+          rot: Math.random() * Math.PI,
+          spin: (Math.random() - 0.5) * 0.006,
+          ph: Math.random() * 6.283,
+          tw: 0.7 + Math.random() * 1.5,
+          dx: (Math.random() - 0.5) * 0.16,
+          dy: (Math.random() - 0.5) * 0.16
+        });
+      }
+    };
+    const star = (x, y, r, rot) => {
+      const inner = r * 0.24;
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(rot);
+      ctx.beginPath();
+      ctx.moveTo(0, -r);
+      ctx.quadraticCurveTo(inner, -inner, r, 0);
+      ctx.quadraticCurveTo(inner, inner, 0, r);
+      ctx.quadraticCurveTo(-inner, inner, -r, 0);
+      ctx.quadraticCurveTo(-inner, -inner, 0, -r);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    };
+    const resize = () => {
+      const b = host.getBoundingClientRect();
+      w = b.width; h = b.height;
+      cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      seed();
+    };
+
+    this._onMove = e => {
+      this._vp = { x: e.clientX, y: e.clientY };
+      if (this._wcIn) {
+        const t = e.target;
+        const card = t && t.closest && t.closest('#work a[href]');
+        this._wcHot = !!card;
+        this._wcLabel = (card && card.dataset.cursorLabel) || 'View case study';
+      }
+      if (this.state.notes) { mouse.x = -9999; mouse.y = -9999; return; }
+      const b = host.getBoundingClientRect();
+      mouse.x = e.clientX - b.left; mouse.y = e.clientY - b.top;
+    };
+    this._parkDots = () => { mouse.x = -9999; mouse.y = -9999; };
+    this._onLeave = () => { mouse.x = -9999; mouse.y = -9999; };
+    window.addEventListener('pointermove', this._onMove, { passive: true });
+    host.addEventListener('pointerleave', this._onLeave);
+
+    const R = 210;
+    let cx = -9999, cy = -9999;
+    const frame = () => {
+      ctx.clearRect(0, 0, w, h);
+      for (const p of dots) {
+        const dx = p.x - mouse.x, dy = p.y - mouse.y;
+        const dist = Math.hypot(dx, dy);
+        let near = 0;
+        if (dist < R && dist > 0.001) {
+          near = 1 - dist / R;
+          const f = near * near * 5.2;
+          p.vx += (dx / dist) * f;
+          p.vy += (dy / dist) * f;
+        }
+        p.hx += p.dx; p.hy += p.dy;
+        if (p.hx < 0 || p.hx > w) p.dx *= -1;
+        if (p.hy < 0 || p.hy > h) p.dy *= -1;
+        p.vx += (p.hx - p.x) * 0.0075;
+        p.vy += (p.hy - p.y) * 0.0075;
+        p.vx *= 0.955; p.vy *= 0.955;
+        p.x += p.vx; p.y += p.vy;
+        p.rot += p.spin + near * 0.05;
+        p.ph += 0.02 * p.tw;
+        const twinkle = 0.62 + 0.38 * Math.sin(p.ph);
+        ctx.fillStyle = 'rgba(' + Math.round(120 - 90 * near) + ',' + Math.round(170 - 40 * near) + ',' + Math.round(172 + 10 * near) + ',' + ((0.2 + 0.42 * near) * twinkle + 0.08) + ')';
+        star(p.x, p.y, (p.r + near * 3.2) * (0.82 + 0.18 * twinkle), p.rot);
+      }
+      const hc = this.heroCursorRef.current;
+      if (hc && this._vp) {
+        this._hcx = this._hcx == null ? this._vp.x : this._hcx + (this._vp.x - this._hcx) * 0.16;
+        this._hcy = this._hcy == null ? this._vp.y : this._hcy + (this._vp.y - this._hcy) * 0.16;
+        hc.style.transform = 'translate(' + this._hcx + 'px,' + this._hcy + 'px)';
+        hc.style.opacity = this._hcIn ? '1' : '0';
+      }
+      if (this._hTrail && this._hcx != null) {
+        let tx = this._hcx, ty = this._hcy;
+        for (const t of this._hTrail) {
+          t.x = t.x == null ? tx : t.x + (tx - t.x) * t.ease;
+          t.y = t.y == null ? ty : t.y + (ty - t.y) * t.ease;
+          t.el.style.transform = 'translate(' + t.x + 'px,' + t.y + 'px)';
+          t.el.style.opacity = this._hcIn ? String(t.alpha) : '0';
+          tx = t.x; ty = t.y;
+        }
+      }
+      const wc = this.workCursorRef.current;
+      if (wc && this._vp) {
+        this._wcx = this._wcx == null ? this._vp.x : this._wcx + (this._vp.x - this._wcx) * 0.2;
+        this._wcy = this._wcy == null ? this._vp.y : this._wcy + (this._vp.y - this._wcy) * 0.2;
+        wc.style.transform = 'translate(' + this._wcx + 'px,' + this._wcy + 'px)';
+        wc.style.opacity = this._wcIn ? '1' : '0';
+        const hot = !!this._wcHot;
+        if (hot !== this._wcHotPrev) {
+          this._wcHotPrev = hot;
+          wc.style.width = hot ? '116px' : '1px';
+          wc.style.height = hot ? '116px' : '1px';
+          wc.style.margin = hot ? '-58px 0 0 -58px' : '-0.5px 0 0 -0.5px';
+          const lb = this.workCursorLabelRef.current;
+          if (lb) lb.style.opacity = hot ? '1' : '0';
+        }
+        const lb2 = this.workCursorLabelRef.current;
+        if (hot && lb2 && this._wcLabel && lb2.textContent !== this._wcLabel) {
+          lb2.textContent = this._wcLabel;
+        }
+      }
+      this._raf = requestAnimationFrame(frame);
+    };
+
+    this._wordTimer = setInterval(() => {
+      this.setState(s => ({ wordIx: (s.wordIx + 1) % this.cycleWords.length }));
+    }, 2600);
+
+    this.startTyping();
+    setTimeout(() => this.initStickerDrag(), 60);
+
+    const wm = this.wordmarkRef.current;
+    if (wm && 'IntersectionObserver' in window) {
+      this._mio = new IntersectionObserver(entries => {
+        entries.forEach(en => {
+          if (!en.isIntersecting) return;
+          wm.querySelectorAll('[data-mark]').forEach(el => { el.style.animationPlayState = 'running'; });
+          this._mio.disconnect();
+        });
+      }, { threshold: 0.4 });
+      this._mio.observe(wm);
+    }
+
+    const rev = this.revealRef.current;
+    if (rev && 'IntersectionObserver' in window) {
+      this._io = new IntersectionObserver(entries => {
+        entries.forEach(en => {
+          if (!en.isIntersecting) return;
+          rev.querySelectorAll('[data-reveal]').forEach(el => { el.style.animationPlayState = 'running'; });
+          this._io.disconnect();
+        });
+      }, { threshold: 0.25 });
+      this._io.observe(rev);
+    }
+
+    this._ro = new ResizeObserver(resize);
+    this._ro.observe(host);
+    resize();
+    frame();
+  }
+
+  resetSticker = (el) => {
+    el.style.transition = 'transform .5s cubic-bezier(.34,1.4,.5,1)';
+    el.style.transform = 'translate(0px,0px)';
+    el.dataset.tx = 0; el.dataset.ty = 0;
+    setTimeout(() => {
+      el.style.transition = 'none';
+      el.style.transform = '';
+      el.style.animationPlayState = 'running';
+      el.style.zIndex = '';
+    }, 520);
+  };
+
+  resetStickers = () => {
+    const root = this.revealRef.current;
+    if (!root) return;
+    root.querySelectorAll('[data-drag]').forEach(this.resetSticker);
+  };
+
+  initStickerDrag() {
+    const root = this.revealRef.current;
+    if (!root) return;
+    root.querySelectorAll('[data-drag]').forEach(el => {
+      let sx = 0, sy = 0, ox = 0, oy = 0, dragging = false, moved = false;
+      el.addEventListener('pointerdown', e => {
+        dragging = true;
+        moved = false;
+        el.style.transition = 'none';
+        sx = e.clientX; sy = e.clientY;
+        ox = parseFloat(el.dataset.tx || 0); oy = parseFloat(el.dataset.ty || 0);
+        el.style.animationPlayState = 'paused';
+        el.style.cursor = 'grabbing';
+        el.style.zIndex = '5';
+        el.setPointerCapture(e.pointerId);
+      });
+      el.addEventListener('pointermove', e => {
+        if (!dragging) return;
+        if (Math.abs(e.clientX - sx) > 4 || Math.abs(e.clientY - sy) > 4) moved = true;
+        const tx = ox + (e.clientX - sx), ty = oy + (e.clientY - sy);
+        el.dataset.tx = tx; el.dataset.ty = ty;
+        el.style.transform = 'translate(' + tx + 'px,' + ty + 'px)';
+      });
+      const end = e => {
+        if (!dragging) return;
+        dragging = false;
+        el.style.cursor = 'grab';
+        if (!moved) this.resetSticker(el);
+        try { el.releasePointerCapture(e.pointerId); } catch (err) {}
+      };
+      el.addEventListener('pointerup', end);
+      el.addEventListener('pointercancel', end);
+    });
+  }
+
+  componentWillUnmount() {
+    clearTimeout(this._typeT);
+    if (this._mio) this._mio.disconnect();
+    clearInterval(this._tick);
+    clearTimeout(this._playWatch);
+    cancelAnimationFrame(this._barRaf);
+    cancelAnimationFrame(this._retry);
+    cancelAnimationFrame(this._raf);
+    clearInterval(this._wordTimer);
+    if (this._io) this._io.disconnect();
+    if (this._ro) this._ro.disconnect();
+    window.removeEventListener('pointermove', this._onMove);
+  }
+
+  heroCursorRef = React.createRef();
+  heroCursorOn = () => { this._hcIn = true; };
+  heroCursorOff = () => {
+    this._hcIn = false;
+    const c = this.heroCursorRef.current;
+    if (c) c.style.opacity = '0';
+  };
+
+  revealRef = React.createRef();
+  wordmarkRef = React.createRef();
+  cycleWords = ['design', 'prototyping', 'motion', 'Spotify Wrapped-style layouts'];
+
+  workCursorRef = React.createRef();
+  workCursorLabelRef = React.createRef();
+
+  workCursorOn = () => { this._wcIn = true; };
+  workCursorOff = () => {
+    this._wcIn = false; this._wcHot = false;
+    const c = this.workCursorRef.current;
+    if (c) c.style.opacity = '0';
+  };
+
+  qacVideoRef = React.createRef();
+
+  playQac = () => {
+    const v = this.qacVideoRef.current;
+    if (v) { const p = v.play(); if (p && p.catch) p.catch(() => {}); }
+  };
+
+  stopQac = () => {
+    const v = this.qacVideoRef.current;
+    if (v) { v.pause(); v.currentTime = 0; }
+  };
+
+  renderVals() {
+    const { cardOn, playing, progress, opened } = this.state;
+    return {
+      heroCursorRef: this.heroCursorRef,
+      resetStickers: this.resetStickers,
+      heroTrailRef: this.heroTrailRef,
+      heroCursorOn: this.heroCursorOn,
+      heroCursorOff: this.heroCursorOff,
+      revealRef: this.revealRef,
+      wordmarkRef: this.wordmarkRef,
+      cyclingWord: this.cycleWords[this.state.wordIx],
+      typedPhrase: this.state.typed,
+      workCursorRef: this.workCursorRef,
+      workCursorLabelRef: this.workCursorLabelRef,
+      workCursorOn: this.workCursorOn,
+      workCursorOff: this.workCursorOff,
+      qacVideoRef: this.qacVideoRef,
+      playQac: this.playQac,
+      stopQac: this.stopQac,
+      dotsRef: this.dotsRef,
+      resumeUrl: this.props.resumeUrl ?? '#',
+      contactEmail: this.props.contactEmail ?? 'alysecho621@gmail.com',
+      linkedinUrl: this.props.linkedinUrl ?? 'https://linkedin.com/in/alysecho',
+      trackName: this.props.trackName ?? 'On repeat while designing',
+      showCard: this.showCard,
+      hideCard: this.hideCard,
+      togglePlay: this.togglePlay,
+      cardOpacity: cardOn ? 1 : 0,
+      cardShift: cardOn ? 0 : 16,
+      cardScale: cardOn ? 1 : 0.96,
+      playIcon: playing ? '❚❚' : '▶',
+      playerState: playing ? 'Now playing' : 'Press play',
+      discState: playing ? 'running' : 'paused',
+      progress: Math.round(progress),
+      embedRef: this.embedRef,
+      barRef: this.barRef,
+      notesOn: this.notesOn,
+      notesOff: this.notesOff,
+      notesVisible: this.state.notes,
+      clipCaption: this.props.clipCaption ?? 'DI.Circle — community browsing',
+      embedMax: opened ? 160 : 0,
+      embedGap: opened ? 22 : 0,
+      embedBorder: opened ? 1 : 0
+    };
+  }
+}
+</script>
+</body>
+</html>
