@@ -18,6 +18,13 @@
     a { color: #12565B; }
     a:hover { color: #12565B; }
     @media (max-width: 940px) { [data-sticker] { display: none !important; } }
+    [data-songtag] { opacity: 0; transform: translateY(8px); transition: opacity .3s ease, transform .35s cubic-bezier(.16,1,.3,1); }
+    [data-poladrag]:hover [data-songtag], [data-poladrag]:focus-within [data-songtag] { opacity: 1; transform: translateY(0); }
+    @media (prefers-reduced-motion: reduce) { [data-songtag] { transition: none; } }
+    @keyframes bflyFlap { 0%, 100% { transform: scaleX(1); } 50% { transform: scaleX(0.3); } }
+    @keyframes bflyFloat { 0%, 100% { transform: translate(0,0) rotate(-12deg); } 50% { transform: translate(-6px,-10px) rotate(-4deg); } }
+    @media (prefers-reduced-motion: reduce) { [data-bfly], [data-bfly] * { animation: none !important; } }
+    @media (max-width: 760px) { [data-hide-sm] { display: none !important; } [data-rail-label] { top: 86px !important; } }
     body, body * { cursor: none !important; }
     #contact, #contact *, footer, footer * { cursor: auto !important; }
     #contact a, footer a { cursor: pointer !important; }
@@ -30,37 +37,53 @@
     @keyframes caretBlink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
     @keyframes hangDrift { from { transform: translateX(0); } to { transform: translateX(-50%); } }
     [data-clothesline]:hover [data-hang-track] { animation-play-state: paused; }
-  </style>
+      @keyframes liquidMetal { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+</style>
 </helmet>
 
 <div style="position:fixed;inset:0;z-index:1000;background:#FFFFFF;opacity:{{ pageOverlayOpacity }};pointer-events:{{ pageOverlayPointer }};transition:opacity 0.4s cubic-bezier(0.4,0,0.2,1)"></div>
+
+<div aria-hidden="true" style="position:fixed;inset:0;z-index:-1;background-color:{{ railBg }};transition:background-color .9s ease;pointer-events:none"></div>
+
 
 <nav style="position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:18px 5vw;background:rgba(255,255,255,0.9);backdrop-filter:blur(10px);border-bottom:1px solid #E9E9E4;flex-wrap:wrap;gap:12px">
   <a href="index.html" onClick="{{ goHome }}" style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:17px;letter-spacing:-0.02em;color:#0E0F10;text-decoration:none">Alyse Cho</a>
   <div style="display:flex;gap:8px;align-items:center;background:#F4F4F1;border:1px solid #DEDED9;border-radius:999px;padding:6px">
     <a href="index.html#work" onClick="{{ goWork }}" style="font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:#5C5D63;text-decoration:none;padding:8px 16px;border-radius:999px;transition:background .3s ease,color .3s ease" style-hover="background:#0E0F10;color:#FFFFFF">Work</a>
     <a href="about.html" style="font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#FFFFFF;background:#0E0F10;text-decoration:none;padding:8px 16px;border-radius:999px">About</a>
-    <a href="{{ resumeUrl }}" target="_blank" style="font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:#5C5D63;text-decoration:none;padding:8px 16px;border-radius:999px;transition:background .3s ease,color .3s ease" style-hover="background:#0E0F10;color:#FFFFFF">Résumé</a>
+    <a href="{{ resumeUrl }}" target="_blank" style="font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:#5C5D63;text-decoration:none;padding:8px 16px;border-radius:999px;transition:background .3s ease,color .3s ease" style-hover="background:#0E0F10;color:#FFFFFF">Resume</a>
   </div>
 </nav>
 
-<div ref="{{ aboutCursorRef }}" aria-hidden="true" data-soft-cursor="1" style="position:fixed;top:0;left:0;width:34px;height:34px;margin:-17px 0 0 -17px;-webkit-mask:url(&quot;data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Cpath%20d%3D%27M50%207L61%2038H94L67%2057L77%2090L50%2070L23%2090L33%2057L6%2038H39Z%27%20fill%3D%27black%27%20stroke%3D%27black%27%20stroke-width%3D%2714%27%20stroke-linejoin%3D%27round%27%20stroke-linecap%3D%27round%27%2F%3E%3C%2Fsvg%3E&quot;) center/contain no-repeat;mask:url(&quot;data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Cpath%20d%3D%27M50%207L61%2038H94L67%2057L77%2090L50%2070L23%2090L33%2057L6%2038H39Z%27%20fill%3D%27black%27%20stroke%3D%27black%27%20stroke-width%3D%2714%27%20stroke-linejoin%3D%27round%27%20stroke-linecap%3D%27round%27%2F%3E%3C%2Fsvg%3E&quot;) center/contain no-repeat;background:#3FA6AE;z-index:90;pointer-events:none;opacity:0;transition:opacity .3s ease;mix-blend-mode:multiply"></div>
+<div data-rail-label="1" aria-hidden="true" style="position:fixed;top:20px;left:0;right:0;z-index:51;display:flex;justify-content:center;pointer-events:none">
+  <div style="display:flex;align-items:center;gap:14px;padding:10px 18px;border-radius:999px;background:rgba(255,255,255,0.85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(14,15,16,0.08);box-shadow:0 6px 20px -10px rgba(14,15,16,0.25);overflow:hidden">
+    <span style="display:flex;align-items:center;gap:14px;opacity:{{ railOpacity }};transform:{{ railTransform }};transition:{{ railTransition }}">
+      <span style="font-family:'Space Grotesk',sans-serif;font-size:11px;font-weight:600;letter-spacing:0.14em;color:#1A6E74">{{ railNum }}</span>
+      <span style="width:28px;height:1px;background:rgba(14,15,16,0.25)"></span>
+      <span style="font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:500;letter-spacing:0.2em;text-transform:uppercase;color:#0E0F10;white-space:nowrap">{{ railLabel }}</span>
+    </span>
+  </div>
+</div>
+<div ref="{{ aboutCursorRef }}" aria-hidden="true" data-soft-cursor="1" style="position:fixed;top:0;left:0;width:34px;height:34px;margin:-17px 0 0 -17px;-webkit-mask:url(&quot;data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Cpath%20d%3D%27M50%207L61%2038H94L67%2057L77%2090L50%2070L23%2090L33%2057L6%2038H39Z%27%20fill%3D%27black%27%20stroke%3D%27black%27%20stroke-width%3D%2714%27%20stroke-linejoin%3D%27round%27%20stroke-linecap%3D%27round%27%2F%3E%3C%2Fsvg%3E&quot;) center/contain no-repeat;mask:url(&quot;data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Cpath%20d%3D%27M50%207L61%2038H94L67%2057L77%2090L50%2070L23%2090L33%2057L6%2038H39Z%27%20fill%3D%27black%27%20stroke%3D%27black%27%20stroke-width%3D%2714%27%20stroke-linejoin%3D%27round%27%20stroke-linecap%3D%27round%27%2F%3E%3C%2Fsvg%3E&quot;) center/contain no-repeat;background:linear-gradient(120deg,#FDFEFF 0%,#A9B2BE 18%,#F1F4F8 34%,#6C7582 52%,#E3E8EE 68%,#8E97A3 84%,#FAFBFD 100%);background-size:260% 260%;animation:liquidMetal 3.2s ease-in-out infinite;filter:drop-shadow(0 2px 3px rgba(14,15,16,0.35));z-index:90;pointer-events:none;opacity:0;transition:opacity .3s ease"></div>
 <div ref="{{ trailRef }}" aria-hidden="true" data-soft-cursor="1" style="position:fixed;inset:0;z-index:89;pointer-events:none"></div>
 <div ref="{{ vignetteRef }}" aria-hidden="true" style="position:fixed;inset:0;z-index:45;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 50% 40%, rgba(14,15,16,0) 52%, rgba(14,15,16,0.14) 100%)"></div>
-<section id="about" ref="{{ starHostRef }}" style="padding: 140px 5vw 50px; max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit,minmax(380px,1fr)); gap: 64px; align-items: stretch; position: relative">
-  <div aria-hidden="true" style="position:absolute;top:-120px;left:-8%;width:720px;height:520px;border-radius:50%;background:radial-gradient(circle at 50% 50%, rgba(125,211,216,0.34), transparent 70%);filter:blur(46px);pointer-events:none;z-index:0"></div>
-  <canvas ref="{{ starsRef }}" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0"></canvas>
+<section id="about" data-rail="About me" ref="{{ starHostRef }}" style="padding: 140px 5vw 50px; max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit,minmax(380px,1fr)); gap: 64px; align-items: stretch; position: relative">
+  <div aria-hidden="true" style="position:absolute;top:-170px;left:50%;width:900px;height:600px;margin-left:-450px;border-radius:50%;background:radial-gradient(circle at 50% 50%, rgba(125,211,216,0.42), transparent 70%);filter:blur(44px);pointer-events:none;z-index:0"></div>
+  <div aria-hidden="true" data-galaxy="1" style="display:none;position:absolute;top:104px;left:0;right:0;bottom:24px;border-radius:32px;overflow:hidden;z-index:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 40%,#0F3B44 0%,#082229 55%,#041318 100%);box-shadow:0 30px 70px -30px rgba(4,19,24,0.55)">
+    <canvas ref="{{ aboutLiquidRef }}" style="position:absolute;inset:0;width:100%;height:100%;display:none"></canvas>
+  </div>
+  <canvas ref="{{ starsRef }}" data-stars="1" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1"></canvas>
 
   <div style="position:relative;z-index:2;display:flex;flex-direction:column;gap:28px">
-    <h2 style="font-family:'Space Grotesk',sans-serif;font-style:normal;font-weight:500;font-size:clamp(28px,4vw,40px);margin:0;color:#0E0F10;letter-spacing:0;transition:letter-spacing .55s cubic-bezier(.2,.8,.2,1)" style-hover="letter-spacing:0.08em">About</h2>
-    <p style="font-family:'Space Grotesk',sans-serif;font-style:normal;font-size:clamp(20px,2.4vw,26px);color:#0E0F10;margin:0">Hello! I'm Alyse. Or you can call me “Alice in Wonderland” if that helps with the pronunciation.</p>
+    <h2 style="font-family:'Space Grotesk',sans-serif;font-style:normal;font-weight:500;font-size:clamp(28px,4vw,40px);margin:0;color:#0E0F10;letter-spacing:0;transition:letter-spacing .55s cubic-bezier(.2,.8,.2,1)" style-hover="letter-spacing:0.08em" hidden=""></h2>
+    <p style="font-family:'Space Grotesk',sans-serif;font-style:normal;font-size:clamp(24px,3.2vw,34px);font-weight:500;line-height:1.3;color:#0E0F10;margin:0">Hello! I'm Alyse. Or you can call me “Alice in Wonderland” if that helps with the pronunciation.</p>
     <div style="display:flex;flex-direction:column;gap:16px">
-      <p style="font-family: 'Manrope',sans-serif; font-size: 16px; line-height: 1.7; color: #3A3B40; margin: 0; text-wrap: pretty">I'm a product designer based in Los Angeles, studying UI/UX Design @ UC Davis.</p>
+      <p style="font-family: 'Manrope',sans-serif; font-size: 15px; line-height: 1.7; color: #3A3B40; margin: 0; text-wrap: pretty">I'm a product designer based in Los Angeles, studying UI/UX Design @ UC Davis.</p>
       
-      <p style="font-family: 'Manrope',sans-serif; font-size: 16px; line-height: 1.7; color: #3A3B40; margin: 0; text-wrap: pretty">My design journey began when I co-founded AALLY with my twin sister, a web platform dedicated to raising awareness about anti-Asian violence and offering community resources regarding AAPI hate crimes during the COVID-19 pandemic. I have never done anything like this before—yet, I had the passion and drive to create something meaningful for a community I cared about. What began as a simple idea grew my love for learning to build products with the intention of garnering meaningful change, simply transforming fear into purpose. Since then, this experience has shaped how I lead, collaborate with other designers, and approach every design project with a desire to make an impact.</p><p style="font-family: 'Manrope',sans-serif; font-size: 16px; line-height: 1.7; color: #3A3B40; margin: 0; text-wrap: pretty">Outside of design, you'll most likely find me exploring new cities with my phone camera glued to my hand (yes, that's me mid-photo-op in the picture), singing and songwriting, journaling, trying new food spots, and attending live shows!</p>
+      <p style="font-family: 'Manrope',sans-serif; font-size: 15px; line-height: 1.7; color: #3A3B40; margin: 0; text-wrap: pretty">My design journey began when I co-founded AALLY with my twin sister, a web platform dedicated to raising awareness about anti-Asian violence and offering resources to the AAPI community. I had never done anything like this before. It was just the two of us and an idea, yet I had the passion and drive to <strong>create something meaningful</strong> for a community we cared about. What began as a simple idea grew into a love for building products that drive meaningful change, turning <strong>fear into purpose</strong>.</p><p style="font-family: 'Manrope',sans-serif; font-size: 15px; line-height: 1.7; color: #3A3B40; margin: 0; text-wrap: pretty">To this day, this experience has shaped how I lead, collaborate with other designers, and approach every design project with a desire to make an impact. Whenever I start designing a new website or app, I think of my sister, the person I began this journey with.</p>
     </div>
-  </div><div style="position:relative;z-index:2;display:flex;flex-direction:column;justify-content:flex-end;gap:14px;align-items:flex-start">
-  <div style="position:relative;width:100%;max-width:470px;aspect-ratio:388/481;box-shadow:0 18px 40px -12px rgba(14,15,16,0.28), 0 4px 12px rgba(14,15,16,0.10), 0 0 60px 0 {{ accentColor }}4d;border:1px solid rgba(14,15,16,0.10);border-radius:{{ portraitCssRadius }};overflow:hidden">
+  </div><div style="position:relative;z-index:2;display:flex;flex-direction:column;justify-content:flex-start;padding-top:48px;gap:14px;align-items:flex-start">
+  <div style="position:relative;width:100%;max-width:430px;aspect-ratio:388/481;box-shadow:0 18px 40px -12px rgba(14,15,16,0.28), 0 4px 12px rgba(14,15,16,0.10), 0 0 60px 0 {{ accentColor }}4d;border:1px solid rgba(14,15,16,0.10);border-radius:{{ portraitCssRadius }};overflow:hidden">
     <div style="position:absolute;inset:0;width:100%;height:100%;opacity:{{ portraitOpacity1 }};pointer-events:{{ portraitEvents1 }};transition:opacity 0.4s ease;background:url(&quot;./uploads/024F0EC4-3E97-4F79-9FE7-58FFF08A9B28_1_105_c.jpeg&quot;) center / cover no-repeat"></div>
     <div style="position:absolute;inset:0;width:100%;height:100%;opacity:{{ portraitOpacity2 }};pointer-events:{{ portraitEvents2 }};transition:opacity 0.4s ease;background:url(&quot;./uploads/FAE7EE9C-3FE8-4EF8-ACEA-70C0F9201938_1_105_c.jpeg&quot;) center / cover no-repeat"></div>
     <div style="position:absolute;inset:0;width:100%;height:100%;opacity:{{ portraitOpacity3 }};pointer-events:{{ portraitEvents3 }};transition:opacity 0.4s ease;background:url(&quot;./uploads/8B5729ED-F868-4002-A661-6BA1839DD7A8_1_105_c.jpeg&quot;) center / cover no-repeat"></div>
@@ -74,19 +97,37 @@
       <div onClick="{{ goToPortrait4 }}" style="width:9px;height:9px;border-radius:50%;background:{{ dot4Color }};cursor:pointer"></div>
     </div>
   </div>
-  <p style="font-family:Georgia,serif;font-size:11px;font-weight:400;line-height:1.5;color:#7C7D83;margin:0;width:100%;max-width:470px;text-align:left;transition:opacity 0.3s ease">{{ portraitCaption }}</p>
+  <p style="font-family:'Manrope',sans-serif;font-size:11px;font-weight:600;line-height:1.45;letter-spacing:0.01em;color:#5C5D63;margin:0;width:100%;max-width:430px;text-align:center;transition:opacity 0.3s ease">{{ portraitCaption }}</p>
   </div>
   <div style="padding-top:20px">
     
   </div>
 <div style="font-size: 30px; line-height: 1; font-family: 'Space Grotesk',sans-serif; position: absolute; left: 9px; top: 733px; width: 448px; height: 38px"><i></i></div></section>
 
-<section data-fall="1" style="padding:0 5vw 20px;max-width:900px;margin:0 auto;will-change:transform,opacity">
-  <h3 style="font-family:'Space Grotesk',sans-serif;font-style:normal;font-weight:500;font-size:30px;margin:0 0 32px;color:#0E0F10;letter-spacing:0;transition:letter-spacing .55s cubic-bezier(.2,.8,.2,1)" style-hover="letter-spacing:0.06em">Frequently Alyse-ed Questions</h3>
+<section data-fall="1" data-rail="How I work" style="padding:0 5vw 90px;max-width:1200px;margin:0 auto;will-change:transform,opacity">
+  <h3 style="font-family:'Space Grotesk',sans-serif;font-style:normal;font-weight:500;font-size:30px;margin:0 0 32px;color:#0E0F10;letter-spacing:0;transition:letter-spacing .55s cubic-bezier(.2,.8,.2,1)" style-hover="letter-spacing:0.06em">How I work (and play)</h3>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px;align-items:start">
+    <div style="display:flex;flex-direction:column;gap:12px;padding:26px 26px 28px;background:#FFFFFF;border:1px solid #E2E2DD;border-radius:20px;box-shadow:0 8px 24px rgba(14,15,16,0.06);transform:rotate(-1.5deg);transition:transform .4s cubic-bezier(.34,1.56,.64,1),box-shadow .35s ease" style-hover="transform:rotate(0deg) translateY(-8px) scale(1.03);box-shadow:0 22px 48px -12px rgba(26,110,116,0.28)">
+      <span style="font-family:'Manrope',sans-serif;font-size:11px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:#12565B">Leadership</span>
+      <p style="font-family:'Manrope',sans-serif;font-size:15px;line-height:1.7;color:#3A3B40;margin:0;text-wrap:pretty">From co-founding AALLY to leading the design community at Design Interactive, I've learned that my favorite work happens when I'm building spaces where other designers feel confident to share, critique, and grow together.</p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px;padding:26px 26px 28px;background:#DFF3F4;border:1px solid #E2E2DD;border-radius:20px;box-shadow:0 8px 24px rgba(14,15,16,0.06);transform:rotate(1deg);transition:transform .4s cubic-bezier(.34,1.56,.64,1),box-shadow .35s ease" style-hover="transform:rotate(0deg) translateY(-8px) scale(1.03);box-shadow:0 22px 48px -12px rgba(26,110,116,0.28)">
+      <span style="font-family:'Manrope',sans-serif;font-size:11px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:#12565B">AI in my process</span>
+      <p style="font-family:'Manrope',sans-serif;font-size:15px;line-height:1.7;color:#3A3B40;margin:0;text-wrap:pretty">AI is part of how I work, too. I use it to explore visual directions early, spin up <strong>interactive prototypes</strong> in hours instead of days, and code my own projects—including this portfolio. It lets me test ideas while they're still rough, so the craft goes into the parts that matter.</p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px;padding:26px 26px 28px;background:#FFF1CC;border:1px solid #E2E2DD;border-radius:20px;box-shadow:0 8px 24px rgba(14,15,16,0.06);transform:rotate(-0.8deg);transition:transform .4s cubic-bezier(.34,1.56,.64,1),box-shadow .35s ease" style-hover="transform:rotate(0deg) translateY(-8px) scale(1.03);box-shadow:0 22px 48px -12px rgba(26,110,116,0.28)">
+      <span style="font-family:'Manrope',sans-serif;font-size:11px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:#12565B">Off the clock</span>
+      <p style="font-family:'Manrope',sans-serif;font-size:15px;line-height:1.7;color:#3A3B40;margin:0;text-wrap:pretty">Outside of design, you'll most likely find me exploring new cities with my phone camera glued to my hand (yes, that's me mid-photo-op in the picture), singing and songwriting, journaling, trying new food spots, and attending live shows!</p>
+    </div>
+  </div>
+</section>
+
+<section data-fall="1" data-rail="Questions" style="padding:0 5vw 20px;max-width:900px;margin:0 auto;will-change:transform,opacity">
+  <h3 style="font-family:'Space Grotesk',sans-serif;font-style:normal;font-weight:500;font-size:30px;margin:0 0 32px;color:#0E0F10;letter-spacing:0;transition:letter-spacing .55s cubic-bezier(.2,.8,.2,1)" style-hover="letter-spacing:0.06em">Frequently “Alyse-ed” Questions</h3>
   <div style="display:flex;flex-direction:column">
     <div style="border-top:1px solid #DEDED9">
       <div onClick="{{ toggleFaq0 }}" style="display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;cursor:pointer">
-        <span style="font-family:'Manrope',sans-serif;font-weight:600;font-size:17px;color:#0E0F10">“How did you get into design?”</span>
+        <span style="font-family:'Manrope',sans-serif;font-weight:600;font-size:17px;color:#0E0F10">How did you get into design?</span>
         <span style="font-family:'Manrope',sans-serif;font-size:20px;color:{{ accentColor }};transition:transform 0.3s ease;transform:rotate({{ faqRotate0 }}deg);flex-shrink:0">+</span>
       </div>
       <div style="max-height:{{ faqMaxHeight0 }};overflow:hidden;transition:max-height 0.35s ease">
@@ -95,7 +136,7 @@
     </div>
     <div style="border-top:1px solid #DEDED9">
       <div onClick="{{ toggleFaq1 }}" style="display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;cursor:pointer">
-        <span style="font-family:'Manrope',sans-serif;font-weight:600;font-size:17px;color:#0E0F10">“What is your design philosophy?”</span>
+        <span style="font-family:'Manrope',sans-serif;font-weight:600;font-size:17px;color:#0E0F10">What is your design philosophy?</span>
         <span style="font-family:'Manrope',sans-serif;font-size:20px;color:{{ accentColor }};transition:transform 0.3s ease;transform:rotate({{ faqRotate1 }}deg);flex-shrink:0">+</span>
       </div>
       <div style="max-height:{{ faqMaxHeight1 }};overflow:hidden;transition:max-height 0.35s ease">
@@ -109,7 +150,7 @@
     </div>
     <div style="border-top:1px solid #DEDED9">
       <div onClick="{{ toggleFaq2 }}" style="display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;cursor:pointer">
-        <span style="font-family:'Manrope',sans-serif;font-weight:600;font-size:17px;color:#0E0F10">“Be honest: how many tabs do you have open right now?”</span>
+        <span style="font-family:'Manrope',sans-serif;font-weight:600;font-size:17px;color:#0E0F10">Be honest: how many tabs do you have open right now?</span>
         <span style="font-family:'Manrope',sans-serif;font-size:20px;color:{{ accentColor }};transition:transform 0.3s ease;transform:rotate({{ faqRotate2 }}deg);flex-shrink:0">+</span>
       </div>
       <div style="max-height:{{ faqMaxHeight2 }};overflow:hidden;transition:max-height 0.35s ease">
@@ -118,7 +159,7 @@
     </div>
     <div style="border-top:1px solid #DEDED9;border-bottom:1px solid #DEDED9">
       <div onClick="{{ toggleFaq3 }}" style="display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;cursor:pointer">
-        <span style="font-family:'Manrope',sans-serif;font-weight:600;font-size:17px;color:#0E0F10">“Sweet or savory?”</span>
+        <span style="font-family:'Manrope',sans-serif;font-weight:600;font-size:17px;color:#0E0F10">Sweet or savory?</span>
         <span style="font-family:'Manrope',sans-serif;font-size:20px;color:{{ accentColor }};transition:transform 0.3s ease;transform:rotate({{ faqRotate3 }}deg);flex-shrink:0">+</span>
       </div>
       <div style="max-height:{{ faqMaxHeight3 }};overflow:hidden;transition:max-height 0.35s ease">
@@ -128,11 +169,11 @@
   </div>
 </section>
 
-<section data-fall="1" style="padding: 80px 5vw 0; max-width: 1019px; margin: 0 auto; position: relative; will-change:transform,opacity">
+<section data-fall="1" data-rail="Memories" style="padding: 80px 5vw 0; max-width: 1019px; margin: 0 auto; position: relative; will-change:transform,opacity">
   <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:0 0 24px">
     <div>
-    <h3 style="font-family:'Space Grotesk',sans-serif;font-style:normal;font-weight:500;font-size:30px;margin:0;color:#0E0F10;letter-spacing:0;transition:letter-spacing .55s cubic-bezier(.2,.8,.2,1)" style-hover="letter-spacing:0.06em">Every memory has a song.</h3>
-      <p style="font-family:'Manrope',sans-serif;font-size:14px;line-height:1.5;color:#6B6C72;margin:7px 0 0">Hover over the polaroids to listen!</p>
+    <h3 style="font-family:'Space Grotesk',sans-serif;font-style:normal;font-weight:500;font-size:30px;margin:0;color:#0E0F10;letter-spacing:0;transition:letter-spacing .55s cubic-bezier(.2,.8,.2,1)" style-hover="letter-spacing:0.06em">I associate every memory with a song.</h3>
+      <p style="font-family:'Manrope',sans-serif;font-size:14px;line-height:1.5;color:#6B6C72;margin:7px 0 0">It's how I design too. I start with the feeling I want someone to remember, then build the experience around it.</p>
     </div>
     <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap">
       <span onClick="{{ toggleSound }}" style="display:inline-flex;align-items:center;gap:7px;font-family:'Space Grotesk',sans-serif;font-size:11px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:{{ soundColor }};cursor:pointer;transition:color .3s ease;white-space:nowrap" style-hover="color:#12565B">{{ soundLabel }}</span>
@@ -142,80 +183,71 @@
   </div>
 </section>
 
-<section data-fall="1" style="padding:0 5vw 100px;max-width:1200px;margin:0 auto;position:relative;will-change:transform,opacity">
+<section data-fall="1" data-rail="Memories" style="padding:0 5vw 100px;max-width:1200px;margin:0 auto;position:relative;will-change:transform,opacity">
+  <div ref="{{ bflyHostRef }}" aria-hidden="true" style="position:absolute;inset:0;z-index:20;pointer-events:none;overflow:visible">
+    <div data-bfly="1" data-bfly-follow="0" style="position:absolute;left:0;top:0;width:54px;height:54px;margin:-27px 0 0 -27px;will-change:transform"><div style="animation:bflyFloat 3.6s ease-in-out 0.0s infinite"><svg viewBox="0 0 100 100" width="54" height="54" style="display:block;overflow:visible;filter:drop-shadow(0 6px 10px rgba(14,15,16,0.18))"><g style="transform-origin:50px 50px;animation:bflyFlap .85s ease-in-out infinite"><path d="M49 48 C38 22 12 14 9 30 C6 45 26 52 49 52 Z" fill="#7DD3D8" stroke="#1A6E74" stroke-width="2.5" stroke-linejoin="round"></path><path d="M49 53 C30 55 16 70 24 80 C32 89 45 74 49 58 Z" fill="#3FA6AE" stroke="#1A6E74" stroke-width="2.5" stroke-linejoin="round"></path><path d="M51 48 C62 22 88 14 91 30 C94 45 74 52 51 52 Z" fill="#7DD3D8" stroke="#1A6E74" stroke-width="2.5" stroke-linejoin="round"></path><path d="M51 53 C70 55 84 70 76 80 C68 89 55 74 51 58 Z" fill="#3FA6AE" stroke="#1A6E74" stroke-width="2.5" stroke-linejoin="round"></path><circle cx="24" cy="31" r="4" fill="#FFFFFF" opacity="0.8"></circle><circle cx="76" cy="31" r="4" fill="#FFFFFF" opacity="0.8"></circle></g><rect x="47.5" y="40" width="5" height="30" rx="2.5" fill="#0E0F10"></rect><path d="M49 41 C46 33 42 29 38 27 M51 41 C54 33 58 29 62 27" fill="none" stroke="#0E0F10" stroke-width="2" stroke-linecap="round"></path></svg></div></div>
+    <div data-bfly="1" data-bfly-follow="1" style="position:absolute;left:0;top:0;width:40px;height:40px;margin:-20px 0 0 -20px;will-change:transform"><div style="animation:bflyFloat 4.3s ease-in-out 0.4s infinite"><svg viewBox="0 0 100 100" width="40" height="40" style="display:block;overflow:visible;filter:drop-shadow(0 6px 10px rgba(14,15,16,0.18))"><g style="transform-origin:50px 50px;animation:bflyFlap .7s ease-in-out infinite"><path d="M49 48 C38 22 12 14 9 30 C6 45 26 52 49 52 Z" fill="#FFD166" stroke="#1A6E74" stroke-width="2.5" stroke-linejoin="round"></path><path d="M49 53 C30 55 16 70 24 80 C32 89 45 74 49 58 Z" fill="#F2B84B" stroke="#1A6E74" stroke-width="2.5" stroke-linejoin="round"></path><path d="M51 48 C62 22 88 14 91 30 C94 45 74 52 51 52 Z" fill="#FFD166" stroke="#1A6E74" stroke-width="2.5" stroke-linejoin="round"></path><path d="M51 53 C70 55 84 70 76 80 C68 89 55 74 51 58 Z" fill="#F2B84B" stroke="#1A6E74" stroke-width="2.5" stroke-linejoin="round"></path><circle cx="24" cy="31" r="4" fill="#FFFFFF" opacity="0.8"></circle><circle cx="76" cy="31" r="4" fill="#FFFFFF" opacity="0.8"></circle></g><rect x="47.5" y="40" width="5" height="30" rx="2.5" fill="#0E0F10"></rect><path d="M49 41 C46 33 42 29 38 27 M51 41 C54 33 58 29 62 27" fill="none" stroke="#0E0F10" stroke-width="2" stroke-linecap="round"></path></svg></div></div>
+    <div data-bfly="1" data-bfly-follow="2" style="position:absolute;left:0;top:0;width:46px;height:46px;margin:-23px 0 0 -23px;will-change:transform"><div style="animation:bflyFloat 5.0s ease-in-out 0.8s infinite"><svg viewBox="0 0 100 100" width="46" height="46" style="display:block;overflow:visible;filter:drop-shadow(0 6px 10px rgba(14,15,16,0.18))"><g style="transform-origin:50px 50px;animation:bflyFlap .95s ease-in-out infinite"><path d="M49 48 C38 22 12 14 9 30 C6 45 26 52 49 52 Z" fill="#B9E8EA" stroke="#1A6E74" stroke-width="2.5" stroke-linejoin="round"></path><path d="M49 53 C30 55 16 70 24 80 C32 89 45 74 49 58 Z" fill="#7DD3D8" stroke="#1A6E74" stroke-width="2.5" stroke-linejoin="round"></path><path d="M51 48 C62 22 88 14 91 30 C94 45 74 52 51 52 Z" fill="#B9E8EA" stroke="#1A6E74" stroke-width="2.5" stroke-linejoin="round"></path><path d="M51 53 C70 55 84 70 76 80 C68 89 55 74 51 58 Z" fill="#7DD3D8" stroke="#1A6E74" stroke-width="2.5" stroke-linejoin="round"></path><circle cx="24" cy="31" r="4" fill="#FFFFFF" opacity="0.8"></circle><circle cx="76" cy="31" r="4" fill="#FFFFFF" opacity="0.8"></circle></g><rect x="47.5" y="40" width="5" height="30" rx="2.5" fill="#0E0F10"></rect><path d="M49 41 C46 33 42 29 38 27 M51 41 C54 33 58 29 62 27" fill="none" stroke="#0E0F10" stroke-width="2" stroke-linecap="round"></path></svg></div></div>
+  </div>
   <div style="display:flex;flex-direction:column;gap:70px;position:relative">
     <div style="position:relative">
       
     <div data-clothesline="1" ref="{{ setGalleryRef }}" style="position:relative;overflow:hidden;padding:0 0 12px;opacity:{{ galleryOpacity }};transition:opacity 0.7s ease">
       <div style="position:absolute;top:26px;left:0;right:0;height:2px;background:linear-gradient(90deg, #8a8378 0%, #8a8378 100%);box-shadow:0 1px 2px rgba(14,15,16,0.18)"></div>
-      <div data-hang-track="1" style="display:flex;width:max-content;animation:hangDrift 34s linear infinite;position:relative">
+      <div data-hang-track="1" style="display:flex;width:max-content;animation:hangDrift 60s linear infinite;position:relative">
 <div data-poladrag="1" data-track="0yO9QD2Ga7eUzqnNYsSSPo" style="position:relative;padding-top:22px;margin-right:22px">
           <div style="position:absolute;top:12px;left:50%;transform:translateX(-50%) rotate(-2deg);width:20px;height:9px;background:#8a8378;border-radius:2px;box-shadow:0 1px 3px rgba(0,0,0,0.35)"></div>
-          <div style="background:#fff;border:1px solid #C9C9C3;padding:8px 8px 22px;box-shadow:0 16px 32px -18px rgba(14,15,16,0.25);transform:{{ card1Transform }};width:148px;transition:transform 0.35s cubic-bezier(0.16,1,0.3,1), box-shadow 0.35s ease;cursor:pointer" style-hover="transform:translateY(-10px) scale(1.06) rotate(0deg);box-shadow:0 26px 46px -16px rgba(14,15,16,0.38)">
-            <div style="aspect-ratio:1;background:url(&quot;./uploads/DSC01812.jpeg&quot;) center / cover no-repeat"></div>
+          <div style="background:#fff;border:1px solid #C9C9C3;padding:8px 8px 22px;box-shadow:0 16px 32px -18px rgba(14,15,16,0.25);transform:{{ card1Transform }};width:clamp(200px,24vw,260px);transition:transform 0.35s cubic-bezier(0.16,1,0.3,1), box-shadow 0.35s ease;cursor:pointer" style-hover="transform:translateY(-10px) scale(1.06) rotate(0deg);box-shadow:0 26px 46px -16px rgba(14,15,16,0.38)">
+            <div style="position:relative;aspect-ratio:1;background:url(&quot;./uploads/DSC01812.jpeg&quot;) center / cover no-repeat"><div data-songtag="1" style="position:absolute;left:7px;right:7px;bottom:7px;padding:9px 11px 10px;border-radius:8px;background:rgba(14,15,16,0.74);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#FFFFFF;text-align:left;pointer-events:none"><div style="display:flex;align-items:center;gap:7px;font-family:'Space Grotesk',sans-serif;font-size:11.5px;font-weight:600;letter-spacing:0.01em;line-height:1.25"><span aria-hidden="true" style="color:#7DD3D8;font-size:13px">♪</span><span>Drop Dead <span style="font-weight:500;color:#C9D2D6">· Olivia Rodrigo</span></span></div><div style="font-family:'Manrope',sans-serif;font-size:10.5px;line-height:1.45;color:#E4EAEC;margin-top:4px">The artist we bonded over and played on repeat while building AALLY. She taught me to listen to my feminine (tw)intuition.</div></div><div style="position:absolute;top:6px;right:8px;display:flex;flex-direction:column;align-items:flex-end;pointer-events:none;transform:rotate(6deg)"><span style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:15px;line-height:1;color:#FFFFFF;text-shadow:0 1px 3px rgba(14,15,16,0.6)">me!</span><svg aria-hidden="true" viewBox="0 0 30 34" width="26" height="30" style="display:block;margin:2px 6px 0 0;overflow:visible;filter:drop-shadow(0 1px 2px rgba(14,15,16,0.55))"><path d="M22 2 C28 12 22 22 10 28" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"></path><path d="M10 28 L17 29 M10 28 L13 22" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></div></div>
             <p style="font-family:'Manrope',sans-serif;font-size:11px;line-height:1.45;letter-spacing:0.01em;text-align:center;margin:9px 0 0;color:#3A3B40;font-weight:600">21 on the 21st — my first collaborator, still my favorite.</p>
           </div>
         </div>
         <div data-poladrag="1" data-track="6GDd1lZ0zp5pB6JleN5Xzx" style="position:relative;padding-top:22px;margin-right:22px">
           <div style="position:absolute;top:12px;left:50%;transform:translateX(-50%) rotate(3deg);width:20px;height:9px;background:#8a8378;border-radius:2px;box-shadow:0 1px 3px rgba(0,0,0,0.35)"></div>
-          <div style="background:#fff;border:1px solid #C9C9C3;padding:8px 8px 22px;box-shadow:0 16px 32px -18px rgba(14,15,16,0.25);transform:{{ card2Transform }};width:148px;transition:transform 0.35s cubic-bezier(0.16,1,0.3,1), box-shadow 0.35s ease;cursor:pointer" style-hover="transform:translateY(-10px) scale(1.06) rotate(0deg);box-shadow:0 26px 46px -16px rgba(14,15,16,0.38)">
-            <div style="aspect-ratio: 1; background: url(&quot;./uploads/20260524_193304_4A6EFC.jpeg&quot;) center / cover no-repeat"></div>
+          <div style="background:#fff;border:1px solid #C9C9C3;padding:8px 8px 22px;box-shadow:0 16px 32px -18px rgba(14,15,16,0.25);transform:{{ card2Transform }};width:clamp(200px,24vw,260px);transition:transform 0.35s cubic-bezier(0.16,1,0.3,1), box-shadow 0.35s ease;cursor:pointer" style-hover="transform:translateY(-10px) scale(1.06) rotate(0deg);box-shadow:0 26px 46px -16px rgba(14,15,16,0.38)">
+            <div style="position: relative; aspect-ratio: 1; background: url(&quot;./uploads/20260524_193304_4A6EFC.jpeg&quot;) center / cover no-repeat"><div data-songtag="1" style="position:absolute;left:7px;right:7px;bottom:7px;padding:9px 11px 10px;border-radius:8px;background:rgba(14,15,16,0.74);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#FFFFFF;text-align:left;pointer-events:none"><div style="display:flex;align-items:center;gap:7px;font-family:'Space Grotesk',sans-serif;font-size:11.5px;font-weight:600;letter-spacing:0.01em;line-height:1.25"><span aria-hidden="true" style="color:#7DD3D8;font-size:13px">♪</span><span>California <span style="font-weight:500;color:#C9D2D6">· beabadoobee</span></span></div><div style="font-family:'Manrope',sans-serif;font-size:10.5px;line-height:1.45;color:#E4EAEC;margin-top:4px">We jammed out to this on the way to our hike!</div></div></div>
             <p style="font-family:'Manrope',sans-serif;font-size:11px;line-height:1.45;letter-spacing:0.01em;text-align:center;margin:9px 0 0;color:#3A3B40;font-weight:600">Twain Harte with design friends. Best ideas start off-screen.</p>
           </div>
         </div>
         <div data-poladrag="1" data-track="028i7HBfp8uE5epmx5ieMA" style="position:relative;padding-top:22px;margin-right:22px">
           <div style="position:absolute;top:12px;left:50%;transform:translateX(-50%) rotate(-3deg);width:20px;height:9px;background:#8a8378;border-radius:2px;box-shadow:0 1px 3px rgba(0,0,0,0.35)"></div>
-          <div style="background:#fff;border:1px solid #C9C9C3;padding:8px 8px 22px;box-shadow:0 16px 32px -18px rgba(14,15,16,0.25);transform:{{ card1Transform }};width:148px;transition:transform 0.35s cubic-bezier(0.16,1,0.3,1), box-shadow 0.35s ease;cursor:pointer" style-hover="transform:translateY(-10px) scale(1.06) rotate(0deg);box-shadow:0 26px 46px -16px rgba(14,15,16,0.38)">
-            <div style="aspect-ratio: 1; background: url(&quot;./uploads/DSC03961.jpg&quot;) center / cover no-repeat"></div>
+          <div style="background:#fff;border:1px solid #C9C9C3;padding:8px 8px 22px;box-shadow:0 16px 32px -18px rgba(14,15,16,0.25);transform:{{ card1Transform }};width:clamp(200px,24vw,260px);transition:transform 0.35s cubic-bezier(0.16,1,0.3,1), box-shadow 0.35s ease;cursor:pointer" style-hover="transform:translateY(-10px) scale(1.06) rotate(0deg);box-shadow:0 26px 46px -16px rgba(14,15,16,0.38)">
+            <div style="position: relative; aspect-ratio: 1; background: url(&quot;./uploads/DSC03961.jpg&quot;) center / cover no-repeat"><div data-songtag="1" style="position:absolute;left:7px;right:7px;bottom:7px;padding:9px 11px 10px;border-radius:8px;background:rgba(14,15,16,0.74);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#FFFFFF;text-align:left;pointer-events:none"><div style="display:flex;align-items:center;gap:7px;font-family:'Space Grotesk',sans-serif;font-size:11.5px;font-weight:600;letter-spacing:0.01em;line-height:1.25"><span aria-hidden="true" style="color:#7DD3D8;font-size:13px">♪</span><span>Pop <span style="font-weight:500;color:#C9D2D6">· Harry Styles</span></span></div><div style="font-family:'Manrope',sans-serif;font-size:10.5px;line-height:1.45;color:#E4EAEC;margin-top:4px">Super reminiscent of my time mentoring students and hosting fun workshops.</div></div></div>
             <p style="font-family:'Manrope',sans-serif;font-size:11px;line-height:1.45;letter-spacing:0.01em;text-align:center;margin:9px 0 0;color:#3A3B40;font-weight:600">First quarter leading a design program. Turns out I love it.</p>
-          </div>
-        </div>
-        <div data-poladrag="1" data-track="6OrCWnvAja4n5IYdzchJlH" style="position:relative;padding-top:22px;margin-right:22px">
-          <div style="position:absolute;top:12px;left:50%;transform:translateX(-50%) rotate(2deg);width:20px;height:9px;background:#8a8378;border-radius:2px;box-shadow:0 1px 3px rgba(0,0,0,0.35)"></div>
-          <div style="background:#fff;border:1px solid #C9C9C3;padding:8px 8px 22px;box-shadow:0 16px 32px -18px rgba(14,15,16,0.25);transform:{{ card2Transform }};width:148px;transition:transform 0.35s cubic-bezier(0.16,1,0.3,1), box-shadow 0.35s ease;cursor:pointer" style-hover="transform:translateY(-10px) scale(1.06) rotate(0deg);box-shadow:0 26px 46px -16px rgba(14,15,16,0.38)">
-            <div style="aspect-ratio: 1; background: url(&quot;./uploads/IMG_8549.JPG&quot;) center / cover no-repeat"></div>
-            <p style="font-family:'Manrope',sans-serif;font-size:11px;line-height:1.45;letter-spacing:0.01em;text-align:center;margin:9px 0 0;color:#3A3B40;font-weight:600">Lawntopia. I will plan a whole fit around a lineup.</p>
           </div>
         </div>
         <div data-poladrag="1" data-track="7a86XRg84qjasly9f6bPSD" style="position:relative;padding-top:22px;margin-right:22px">
           <div style="position:absolute;top:12px;left:50%;transform:translateX(-50%) rotate(-2deg);width:20px;height:9px;background:#8a8378;border-radius:2px;box-shadow:0 1px 3px rgba(0,0,0,0.35)"></div>
-          <div style="background:#fff;border:1px solid #C9C9C3;padding:8px 8px 22px;box-shadow:0 16px 32px -18px rgba(14,15,16,0.25);transform:{{ card3Transform }};width:148px;transition:transform 0.35s cubic-bezier(0.16,1,0.3,1), box-shadow 0.35s ease;cursor:pointer" style-hover="transform:translateY(-10px) scale(1.06) rotate(0deg);box-shadow:0 26px 46px -16px rgba(14,15,16,0.38)">
-            <div style="aspect-ratio: 1; background: url(&quot;./uploads/IMG_3671.jpeg&quot;) center / cover no-repeat"></div>
+          <div style="background:#fff;border:1px solid #C9C9C3;padding:8px 8px 22px;box-shadow:0 16px 32px -18px rgba(14,15,16,0.25);transform:{{ card3Transform }};width:clamp(200px,24vw,260px);transition:transform 0.35s cubic-bezier(0.16,1,0.3,1), box-shadow 0.35s ease;cursor:pointer" style-hover="transform:translateY(-10px) scale(1.06) rotate(0deg);box-shadow:0 26px 46px -16px rgba(14,15,16,0.38)">
+            <div style="position: relative; aspect-ratio: 1; background: url(&quot;./uploads/IMG_3671.jpeg&quot;) center / cover no-repeat"><div data-songtag="1" style="position:absolute;left:7px;right:7px;bottom:7px;padding:9px 11px 10px;border-radius:8px;background:rgba(14,15,16,0.74);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#FFFFFF;text-align:left;pointer-events:none"><div style="display:flex;align-items:center;gap:7px;font-family:'Space Grotesk',sans-serif;font-size:11.5px;font-weight:600;letter-spacing:0.01em;line-height:1.25"><span aria-hidden="true" style="color:#7DD3D8;font-size:13px">♪</span><span>We Are Young <span style="font-weight:500;color:#C9D2D6">· fun.</span></span></div><div style="font-family:'Manrope',sans-serif;font-size:10.5px;line-height:1.45;color:#E4EAEC;margin-top:4px">The song that defines my childhood. I was always drawing back then, and I never really stopped.</div></div></div>
             <p style="font-family:'Manrope',sans-serif;font-size:11px;line-height:1.45;letter-spacing:0.01em;text-align:center;margin:9px 0 0;color:#3A3B40;font-weight:600">A classmate wrote this in kindergarten. She wasn’t wrong.</p>
           </div>
         </div>
 <div data-poladrag="1" data-track="0yO9QD2Ga7eUzqnNYsSSPo" style="position:relative;padding-top:22px;margin-right:22px">
           <div style="position:absolute;top:12px;left:50%;transform:translateX(-50%) rotate(-2deg);width:20px;height:9px;background:#8a8378;border-radius:2px;box-shadow:0 1px 3px rgba(0,0,0,0.35)"></div>
-          <div style="background:#fff;border:1px solid #C9C9C3;padding:8px 8px 22px;box-shadow:0 16px 32px -18px rgba(14,15,16,0.25);transform:{{ card1Transform }};width:148px;transition:transform 0.35s cubic-bezier(0.16,1,0.3,1), box-shadow 0.35s ease;cursor:pointer" style-hover="transform:translateY(-10px) scale(1.06) rotate(0deg);box-shadow:0 26px 46px -16px rgba(14,15,16,0.38)">
-            <div style="aspect-ratio:1;background:url(&quot;./uploads/DSC01812.jpeg&quot;) center / cover no-repeat"></div>
+          <div style="background:#fff;border:1px solid #C9C9C3;padding:8px 8px 22px;box-shadow:0 16px 32px -18px rgba(14,15,16,0.25);transform:{{ card1Transform }};width:clamp(200px,24vw,260px);transition:transform 0.35s cubic-bezier(0.16,1,0.3,1), box-shadow 0.35s ease;cursor:pointer" style-hover="transform:translateY(-10px) scale(1.06) rotate(0deg);box-shadow:0 26px 46px -16px rgba(14,15,16,0.38)">
+            <div style="position:relative;aspect-ratio:1;background:url(&quot;./uploads/DSC01812.jpeg&quot;) center / cover no-repeat"><div data-songtag="1" style="position:absolute;left:7px;right:7px;bottom:7px;padding:9px 11px 10px;border-radius:8px;background:rgba(14,15,16,0.74);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#FFFFFF;text-align:left;pointer-events:none"><div style="display:flex;align-items:center;gap:7px;font-family:'Space Grotesk',sans-serif;font-size:11.5px;font-weight:600;letter-spacing:0.01em;line-height:1.25"><span aria-hidden="true" style="color:#7DD3D8;font-size:13px">♪</span><span>Drop Dead <span style="font-weight:500;color:#C9D2D6">· Olivia Rodrigo</span></span></div><div style="font-family:'Manrope',sans-serif;font-size:10.5px;line-height:1.45;color:#E4EAEC;margin-top:4px">The artist we bonded over and played on repeat while building AALLY. She taught me to listen to my feminine (tw)intuition.</div></div><div style="position:absolute;top:6px;right:8px;display:flex;flex-direction:column;align-items:flex-end;pointer-events:none;transform:rotate(6deg)"><span style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:15px;line-height:1;color:#FFFFFF;text-shadow:0 1px 3px rgba(14,15,16,0.6)">me!</span><svg aria-hidden="true" viewBox="0 0 30 34" width="26" height="30" style="display:block;margin:2px 6px 0 0;overflow:visible;filter:drop-shadow(0 1px 2px rgba(14,15,16,0.55))"><path d="M22 2 C28 12 22 22 10 28" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"></path><path d="M10 28 L17 29 M10 28 L13 22" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></div></div>
             <p style="font-family:'Manrope',sans-serif;font-size:11px;line-height:1.45;letter-spacing:0.01em;text-align:center;margin:9px 0 0;color:#3A3B40;font-weight:600">21 on the 21st — my first collaborator, still my favorite.</p>
           </div>
         </div>
         <div data-poladrag="1" data-track="6GDd1lZ0zp5pB6JleN5Xzx" style="position:relative;padding-top:22px;margin-right:22px">
           <div style="position:absolute;top:12px;left:50%;transform:translateX(-50%) rotate(3deg);width:20px;height:9px;background:#8a8378;border-radius:2px;box-shadow:0 1px 3px rgba(0,0,0,0.35)"></div>
-          <div style="background:#fff;border:1px solid #C9C9C3;padding:8px 8px 22px;box-shadow:0 16px 32px -18px rgba(14,15,16,0.25);transform:{{ card2Transform }};width:148px;transition:transform 0.35s cubic-bezier(0.16,1,0.3,1), box-shadow 0.35s ease;cursor:pointer" style-hover="transform:translateY(-10px) scale(1.06) rotate(0deg);box-shadow:0 26px 46px -16px rgba(14,15,16,0.38)">
-            <div style="aspect-ratio: 1; background: url(&quot;./uploads/20260524_193304_4A6EFC.jpeg&quot;) center / cover no-repeat"></div>
+          <div style="background:#fff;border:1px solid #C9C9C3;padding:8px 8px 22px;box-shadow:0 16px 32px -18px rgba(14,15,16,0.25);transform:{{ card2Transform }};width:clamp(200px,24vw,260px);transition:transform 0.35s cubic-bezier(0.16,1,0.3,1), box-shadow 0.35s ease;cursor:pointer" style-hover="transform:translateY(-10px) scale(1.06) rotate(0deg);box-shadow:0 26px 46px -16px rgba(14,15,16,0.38)">
+            <div style="position: relative; aspect-ratio: 1; background: url(&quot;./uploads/20260524_193304_4A6EFC.jpeg&quot;) center / cover no-repeat"><div data-songtag="1" style="position:absolute;left:7px;right:7px;bottom:7px;padding:9px 11px 10px;border-radius:8px;background:rgba(14,15,16,0.74);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#FFFFFF;text-align:left;pointer-events:none"><div style="display:flex;align-items:center;gap:7px;font-family:'Space Grotesk',sans-serif;font-size:11.5px;font-weight:600;letter-spacing:0.01em;line-height:1.25"><span aria-hidden="true" style="color:#7DD3D8;font-size:13px">♪</span><span>California <span style="font-weight:500;color:#C9D2D6">· beabadoobee</span></span></div><div style="font-family:'Manrope',sans-serif;font-size:10.5px;line-height:1.45;color:#E4EAEC;margin-top:4px">We jammed out to this on the way to our hike!</div></div></div>
             <p style="font-family:'Manrope',sans-serif;font-size:11px;line-height:1.45;letter-spacing:0.01em;text-align:center;margin:9px 0 0;color:#3A3B40;font-weight:600">Twain Harte with design friends. Best ideas start off-screen.</p>
           </div>
         </div>
         <div data-poladrag="1" data-track="028i7HBfp8uE5epmx5ieMA" style="position:relative;padding-top:22px;margin-right:22px">
           <div style="position:absolute;top:12px;left:50%;transform:translateX(-50%) rotate(-3deg);width:20px;height:9px;background:#8a8378;border-radius:2px;box-shadow:0 1px 3px rgba(0,0,0,0.35)"></div>
-          <div style="background:#fff;border:1px solid #C9C9C3;padding:8px 8px 22px;box-shadow:0 16px 32px -18px rgba(14,15,16,0.25);transform:{{ card1Transform }};width:148px;transition:transform 0.35s cubic-bezier(0.16,1,0.3,1), box-shadow 0.35s ease;cursor:pointer" style-hover="transform:translateY(-10px) scale(1.06) rotate(0deg);box-shadow:0 26px 46px -16px rgba(14,15,16,0.38)">
-            <div style="aspect-ratio: 1; background: url(&quot;./uploads/DSC03961.jpg&quot;) center / cover no-repeat"></div>
+          <div style="background:#fff;border:1px solid #C9C9C3;padding:8px 8px 22px;box-shadow:0 16px 32px -18px rgba(14,15,16,0.25);transform:{{ card1Transform }};width:clamp(200px,24vw,260px);transition:transform 0.35s cubic-bezier(0.16,1,0.3,1), box-shadow 0.35s ease;cursor:pointer" style-hover="transform:translateY(-10px) scale(1.06) rotate(0deg);box-shadow:0 26px 46px -16px rgba(14,15,16,0.38)">
+            <div style="position: relative; aspect-ratio: 1; background: url(&quot;./uploads/DSC03961.jpg&quot;) center / cover no-repeat"><div data-songtag="1" style="position:absolute;left:7px;right:7px;bottom:7px;padding:9px 11px 10px;border-radius:8px;background:rgba(14,15,16,0.74);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#FFFFFF;text-align:left;pointer-events:none"><div style="display:flex;align-items:center;gap:7px;font-family:'Space Grotesk',sans-serif;font-size:11.5px;font-weight:600;letter-spacing:0.01em;line-height:1.25"><span aria-hidden="true" style="color:#7DD3D8;font-size:13px">♪</span><span>Pop <span style="font-weight:500;color:#C9D2D6">· Harry Styles</span></span></div><div style="font-family:'Manrope',sans-serif;font-size:10.5px;line-height:1.45;color:#E4EAEC;margin-top:4px">Super reminiscent of my time mentoring students and hosting fun workshops.</div></div></div>
             <p style="font-family:'Manrope',sans-serif;font-size:11px;line-height:1.45;letter-spacing:0.01em;text-align:center;margin:9px 0 0;color:#3A3B40;font-weight:600">First quarter leading a design program. Turns out I love it.</p>
-          </div>
-        </div>
-        <div data-poladrag="1" data-track="6OrCWnvAja4n5IYdzchJlH" style="position:relative;padding-top:22px;margin-right:22px">
-          <div style="position:absolute;top:12px;left:50%;transform:translateX(-50%) rotate(2deg);width:20px;height:9px;background:#8a8378;border-radius:2px;box-shadow:0 1px 3px rgba(0,0,0,0.35)"></div>
-          <div style="background:#fff;border:1px solid #C9C9C3;padding:8px 8px 22px;box-shadow:0 16px 32px -18px rgba(14,15,16,0.25);transform:{{ card2Transform }};width:148px;transition:transform 0.35s cubic-bezier(0.16,1,0.3,1), box-shadow 0.35s ease;cursor:pointer" style-hover="transform:translateY(-10px) scale(1.06) rotate(0deg);box-shadow:0 26px 46px -16px rgba(14,15,16,0.38)">
-            <div style="aspect-ratio: 1; background: url(&quot;./uploads/IMG_8549.JPG&quot;) center / cover no-repeat"></div>
-            <p style="font-family:'Manrope',sans-serif;font-size:11px;line-height:1.45;letter-spacing:0.01em;text-align:center;margin:9px 0 0;color:#3A3B40;font-weight:600">Lawntopia. I will plan a whole fit around a lineup.</p>
           </div>
         </div>
         <div data-poladrag="1" data-track="7a86XRg84qjasly9f6bPSD" style="position:relative;padding-top:22px;margin-right:22px">
           <div style="position:absolute;top:12px;left:50%;transform:translateX(-50%) rotate(-2deg);width:20px;height:9px;background:#8a8378;border-radius:2px;box-shadow:0 1px 3px rgba(0,0,0,0.35)"></div>
-          <div style="background:#fff;border:1px solid #C9C9C3;padding:8px 8px 22px;box-shadow:0 16px 32px -18px rgba(14,15,16,0.25);transform:{{ card3Transform }};width:148px;transition:transform 0.35s cubic-bezier(0.16,1,0.3,1), box-shadow 0.35s ease;cursor:pointer" style-hover="transform:translateY(-10px) scale(1.06) rotate(0deg);box-shadow:0 26px 46px -16px rgba(14,15,16,0.38)">
-            <div style="aspect-ratio: 1; background: url(&quot;./uploads/IMG_3671.jpeg&quot;) center / cover no-repeat"></div>
+          <div style="background:#fff;border:1px solid #C9C9C3;padding:8px 8px 22px;box-shadow:0 16px 32px -18px rgba(14,15,16,0.25);transform:{{ card3Transform }};width:clamp(200px,24vw,260px);transition:transform 0.35s cubic-bezier(0.16,1,0.3,1), box-shadow 0.35s ease;cursor:pointer" style-hover="transform:translateY(-10px) scale(1.06) rotate(0deg);box-shadow:0 26px 46px -16px rgba(14,15,16,0.38)">
+            <div style="position: relative; aspect-ratio: 1; background: url(&quot;./uploads/IMG_3671.jpeg&quot;) center / cover no-repeat"><div data-songtag="1" style="position:absolute;left:7px;right:7px;bottom:7px;padding:9px 11px 10px;border-radius:8px;background:rgba(14,15,16,0.74);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#FFFFFF;text-align:left;pointer-events:none"><div style="display:flex;align-items:center;gap:7px;font-family:'Space Grotesk',sans-serif;font-size:11.5px;font-weight:600;letter-spacing:0.01em;line-height:1.25"><span aria-hidden="true" style="color:#7DD3D8;font-size:13px">♪</span><span>We Are Young <span style="font-weight:500;color:#C9D2D6">· fun.</span></span></div><div style="font-family:'Manrope',sans-serif;font-size:10.5px;line-height:1.45;color:#E4EAEC;margin-top:4px">The song that defines my childhood. I was always drawing back then, and I never really stopped.</div></div></div>
             <p style="font-family:'Manrope',sans-serif;font-size:11px;line-height:1.45;letter-spacing:0.01em;text-align:center;margin:9px 0 0;color:#3A3B40;font-weight:600">A classmate wrote this in kindergarten. She wasn’t wrong.</p>
           </div>
         </div>
@@ -225,9 +257,9 @@
 
     
   </div>
-</section>
+</div></section>
 
-<section id="contact" ref="{{ footerRef }}" style="margin-top:0;border-top:1px solid #E2E2DD;background:#FFFFFF;overflow:hidden">
+<section id="contact" data-rail="Let's talk" ref="{{ footerRef }}" style="margin-top:0;border-top:1px solid #E2E2DD;background:#FFFFFF;overflow:hidden">
   <div style="position:relative;max-width:1180px;margin:0 auto;padding:86px 5vw 0;display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:22px;min-height:clamp(0px,calc((100vw - 940px) * 1000),412px)">
   <div data-sticker="" data-drag="1" style="position:absolute;touch-action:none;cursor:grab;top:52px;right:2%;animation:floatY 6s ease-in-out .2s infinite">
     <div style="transform:rotate(6deg);transition:transform .4s cubic-bezier(.34,1.56,.64,1),box-shadow .35s ease;background:#0E0F10;border-radius:20px;padding:18px 22px;box-shadow:0 10px 30px rgba(14,15,16,0.12)" style-hover="transform:rotate(0deg) scale(1.07);box-shadow:0 20px 46px rgba(26,110,116,0.28)">
@@ -260,7 +292,7 @@
     <div data-sticker="" data-drag="1" style="position:absolute;touch-action:none;cursor:grab;top:272px;right:26%;animation:floatY 5.35s ease-in-out 0.35s infinite">
       <div style="transform:rotate(-5deg);transition:transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .35s ease;background:#FFFFFF;border:1px solid #E2E2DD;border-radius:18px;padding:16px 20px;box-shadow:0 8px 24px rgba(14,15,16,0.07)" style-hover="transform:rotate(0deg) scale(1.07);box-shadow:0 18px 40px rgba(26,110,116,0.22)">
         <div style="font-family:'Manrope',sans-serif;font-size:10px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:rgba(14,15,16,0.5)">Top genre</div>
-        <div style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:20px;line-height:1.1;letter-spacing:-0.025em;color:#0E0F10;margin-top:6px">Community-first<br/>design</div>
+        <div style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:20px;line-height:1.1;letter-spacing:-0.025em;color:#0E0F10;margin-top:6px">Community-first<br>design</div>
         <div style="display:flex;gap:6px;margin-top:12px">
           <span style="font-family:'Manrope',sans-serif;font-size:9px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#F2F2EF;background:#1A6E74;padding:4px 9px;border-radius:999px">Accessible</span>
           <span style="font-family:'Manrope',sans-serif;font-size:9px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#F2F2EF;background:#1A6E74;padding:4px 9px;border-radius:999px">Inclusive</span>
@@ -287,7 +319,7 @@
 <footer style="background:#FFFFFF;border-top:1px solid rgba(14,15,16,0.12);padding:20px 5vw 26px">
   <div style="max-width:1180px;margin:0 auto;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px">
     <span style="font-family:'Manrope',sans-serif;font-size:12px;color:rgba(14,15,16,0.55)">© 2026 Alyse Cho</span>
-    <span style="font-family:'Manrope',sans-serif;font-size:12px;color:rgba(14,15,16,0.55)">Based in Los Angeles · Built by me, fueled by Spotify on loop</span>
+    <span style="font-family:'Manrope',sans-serif;font-size:12px;color:rgba(14,15,16,0.55)">Based in Los Angeles · Built by me, fueled by a playlist on loop</span>
   </div>
 </footer>
 
@@ -303,12 +335,88 @@
   &quot;portraitShape&quot;: {&quot;editor&quot;: &quot;enum&quot;, &quot;default&quot;: &quot;Rounded&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;options&quot;: [&quot;Rounded&quot;, &quot;Circle&quot;, &quot;Arch&quot;], &quot;section&quot;: &quot;Feel&quot;}
 }">
 class Component extends DCLogic {
-  state = { soundOn: false, nowTrack: 0, bentoIn: false, galleryRevealed: false, portraitIndex: 0, openFaq: -1, leaving: false, entered: false, typed: '' };
+  state = { railIdx: 0, railPhase: 'in', railDir: 1, laTime: '', soundOn: false, nowTrack: 0, bentoIn: false, galleryRevealed: false, portraitIndex: 0, openFaq: -1, leaving: false, entered: false, typed: '' };
 
   footerRef = React.createRef();
   trailRef = React.createRef();
   vignetteRef = React.createRef();
   starsRef = React.createRef();
+  aboutLiquidRef = React.createRef();
+
+  startAboutLiquid() {
+    const cv = this.aboutLiquidRef.current;
+    if (!cv || this._alqLive) return;
+    const gl = cv.getContext('webgl', { antialias: false, alpha: false, premultipliedAlpha: false });
+    if (!gl) return;
+    this._alqLive = true;
+    const vs = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+    const fs = [
+      'precision mediump float;',
+      'uniform vec2 uRes;uniform float uT;uniform vec2 uM;uniform float uMs;',
+      'float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}',
+      'float n(vec2 p){vec2 i=floor(p),f=fract(p);vec2 u=f*f*(3.-2.*f);',
+      'return mix(mix(h(i),h(i+vec2(1,0)),u.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),u.x),u.y);}',
+      'float fbm(vec2 p){float v=0.,a=.5;mat2 r=mat2(.8,.6,-.6,.8);for(int i=0;i<5;i++){v+=a*n(p);p=r*p*2.02;a*=.5;}return v;}',
+      'void main(){',
+      ' vec2 uv=gl_FragCoord.xy/uRes;float asp=uRes.x/uRes.y;',
+      ' vec2 p=vec2(uv.x*asp,uv.y)*2.2;vec2 m=vec2(uM.x*asp,uM.y)*2.2;',
+      ' vec2 d=p-m;float r=length(d);float a=uMs*1.15*exp(-r*r*1.1);',
+      ' float c=cos(a),s=sin(a);p=m+mat2(c,-s,s,c)*d+normalize(d+1e-4)*uMs*.16*exp(-r*r*2.4);',
+      ' float t=uT*.045;',
+      ' vec2 q=vec2(fbm(p+vec2(0.,t)),fbm(p+vec2(5.2,1.3)-t));',
+      ' vec2 w=vec2(fbm(p+3.5*q+vec2(1.7,9.2)+t*1.3),fbm(p+3.5*q+vec2(8.3,2.8)-t*1.1));',
+      ' float f=fbm(p+3.5*w);',
+      ' float b=.5+.5*sin(f*11.+w.x*5.+t*2.);',
+      ' vec3 lo=vec3(.012,.07,.09),mid=vec3(.04,.19,.23),hi=vec3(.3,.58,.62),st=vec3(.1,.42,.47),neb=vec3(.16,.2,.36);',
+      ' float g=smoothstep(.2,.8,f);',
+      ' vec3 col=mix(lo,mid,g);',
+      ' col=mix(col,neb,.35*smoothstep(.45,.85,w.y)*(1.-g));',
+      ' col=mix(col,hi,.45*smoothstep(.55,.95,b)*g);',
+      ' col=mix(col,st,.45*smoothstep(.6,.98,b)*(1.-smoothstep(.35,.8,f)));',
+      ' col+=vec3(.75,.95,1.)*.35*pow(b,16.)*(.4+g);',
+      ' col+=vec3(.49,.83,.85)*.25*uMs*exp(-r*r*2.2);',
+      ' float vig=smoothstep(1.4,.15,length((uv-vec2(.5,.58))*vec2(1.,1.3)));',
+      ' col*=mix(.6,1.,vig);',
+      ' gl_FragColor=vec4(clamp(col,0.,1.),1.);}'
+    ].join('\n');
+    const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null; };
+    const v = sh(gl.VERTEX_SHADER, vs), f = sh(gl.FRAGMENT_SHADER, fs);
+    if (!v || !f) { this._alqLive = false; return; }
+    const pr = gl.createProgram(); gl.attachShader(pr, v); gl.attachShader(pr, f); gl.linkProgram(pr);
+    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { this._alqLive = false; return; }
+    gl.useProgram(pr);
+    const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,1,1]), gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    const uRes = gl.getUniformLocation(pr, 'uRes'), uT = gl.getUniformLocation(pr, 'uT'), uM = gl.getUniformLocation(pr, 'uM'), uMs = gl.getUniformLocation(pr, 'uMs');
+    const host = document.getElementById('about') || cv.parentElement;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const scale = 0.5;
+    const size = () => {
+      const w = Math.max(1, Math.round(cv.clientWidth * scale)), hh = Math.max(1, Math.round(cv.clientHeight * scale));
+      if (cv.width !== w || cv.height !== hh) { cv.width = w; cv.height = hh; gl.viewport(0, 0, w, hh); }
+    };
+    let mx = 0.5, my = 0.6, tx = 0.5, ty = 0.6, ms = 0, tms = 0, inView = true, t0 = performance.now();
+    const onMove = (e) => { const r = host.getBoundingClientRect(); tx = (e.clientX - r.left) / r.width; ty = 1 - (e.clientY - r.top) / r.height; tms = 1; };
+    const onLeave = () => { tms = 0; };
+    host.addEventListener('pointermove', onMove); host.addEventListener('pointerleave', onLeave);
+    this._alqIo = new IntersectionObserver((es) => { inView = es[0].isIntersecting; if (inView && !this._alqRaf && !reduce) this._alqRaf = requestAnimationFrame(draw); });
+    this._alqIo.observe(host);
+    this._alqCleanup = () => { host.removeEventListener('pointermove', onMove); host.removeEventListener('pointerleave', onLeave); if (this._alqIo) this._alqIo.disconnect(); };
+    const draw = () => {
+      this._alqRaf = 0;
+      size();
+      mx += (tx - mx) * 0.018; my += (ty - my) * 0.018; ms += (tms - ms) * 0.012;
+      gl.uniform2f(uRes, cv.width, cv.height);
+      gl.uniform1f(uT, reduce ? 12 : (performance.now() - t0) / 1000);
+      gl.uniform2f(uM, mx, my); gl.uniform1f(uMs, ms);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      if (!reduce && inView) this._alqRaf = requestAnimationFrame(draw);
+    };
+    if (reduce) { window.addEventListener('resize', draw); const prev = this._alqCleanup; this._alqCleanup = () => { prev(); window.removeEventListener('resize', draw); }; }
+    draw();
+  }
+
   starHostRef = React.createRef();
   aboutCursorRef = React.createRef();
   aboutCursorOn = () => { this._acIn = true; };
@@ -316,7 +424,7 @@ class Component extends DCLogic {
 
   startStars() {
     const host = document.getElementById('about');
-    const cv = host && host.querySelector('canvas');
+    const cv = host && host.querySelector('canvas[data-stars]');
     if (!cv || !host || !host.isConnected) return false;
     if (this._starsCv === cv) return true;
     this._starsCv = cv;
@@ -333,19 +441,39 @@ class Component extends DCLogic {
       for (let i = 0; i < n; i++) motes.push({ x: Math.random() * w, y: Math.random() * h, r: 0.9 + Math.random() * 1.8, sp: 0.14 + Math.random() * 0.34, sw: Math.random() * 6.283, sa: 0.3 + Math.random() * 0.7 });
     };
     const mouse = { x: -9999, y: -9999 };
+    const blocks = [];
+    let blockTick = 0;
+    const computeBlocks = () => {
+      blocks.length = 0;
+      const hb = host.getBoundingClientRect();
+      host.querySelectorAll('p, h1, h2, h3, h4, image-slot, img, button, a, [data-portrait]').forEach(el => {
+        const r = el.getBoundingClientRect();
+        if (r.width < 2 || r.height < 2) return;
+        const pad = 16;
+        blocks.push({ l: r.left - hb.left - pad, t: r.top - hb.top - pad, r: r.right - hb.left + pad, b: r.bottom - hb.top + pad });
+      });
+    };
+    const inBlock = (x, y, m) => {
+      m = m || 0;
+      for (const k of blocks) { if (x > k.l - m && x < k.r + m && y > k.t - m && y < k.b + m) return true; }
+      return false;
+    };
 
     const seed = () => {
       stars.length = 0;
-      const n = Math.min(180, Math.max(50, Math.round((w * h) / 9000)));
+      computeBlocks();
+      const n = Math.min(420, Math.max(120, Math.round((w * h) / 3200)));
       for (let i = 0; i < n; i++) {
-        const x = Math.random() * w, y = Math.random() * h;
+        let x = Math.random() * w, y = Math.random() * h;
+        for (let k = 0; k < 40 && inBlock(x, y, 6); k++) { x = Math.random() * w; y = Math.random() * h; }
+        if (inBlock(x, y, 6)) continue;
         stars.push({
           x, y, hx: x, hy: y, vx: 0, vy: 0,
-          r: 2.4 + Math.random() * 5.2,
+          r: Math.random() < 0.7 ? 0.9 + Math.random() * 1.3 : 2.6 + Math.random() * 3.8,
           rot: Math.random() * Math.PI,
           spin: (Math.random() - 0.5) * 0.004,
           ph: Math.random() * 6.283,
-          tw: 0.5 + Math.random() * 1.1,
+          tw: 0.9 + Math.random() * 2.6,
           dx: (Math.random() - 0.5) * 0.1,
           dy: (Math.random() - 0.5) * 0.1
         });
@@ -393,33 +521,45 @@ class Component extends DCLogic {
     const frame = () => {
       ctx.clearRect(0, 0, w, h);
       for (const p of stars) {
-        const dx = mouse.x - p.x, dy = mouse.y - p.y;
+        const dx = p.x - mouse.x, dy = p.y - mouse.y;
         const dist = Math.hypot(dx, dy);
         let near = 0;
         if (dist < R && dist > 0.001) {
           near = 1 - dist / R;
-          const f = near * near * 1.25;
+          const f = near * near * 3.2;
           p.vx += (dx / dist) * f;
           p.vy += (dy / dist) * f;
         }
         p.hx += p.dx; p.hy += p.dy;
         if (p.hx < 0 || p.hx > w) p.dx *= -1;
         if (p.hy < 0 || p.hy > h) p.dy *= -1;
+        if (inBlock(p.hx, p.hy, 6)) { p.hx -= p.dx * 2; p.hy -= p.dy * 2; p.dx *= -1; p.dy *= -1; }
         p.vx += (p.hx - p.x) * 0.006;
         p.vy += (p.hy - p.y) * 0.006;
         p.vx *= 0.94; p.vy *= 0.94;
         p.x += p.vx; p.y += p.vy;
         p.rot += p.spin + near * 0.035;
         p.ph += 0.016 * p.tw;
-        const twinkle = 0.55 + 0.45 * Math.sin(p.ph);
-        ctx.fillStyle = 'rgba(' + Math.round(150 - 120 * near) + ',' + Math.round(185 - 40 * near) + ',' + Math.round(188 - 10 * near) + ',' + ((0.16 + 0.34 * near) * twinkle + 0.06) + ')';
-        star(p.x, p.y, (p.r + near * 2.4) * (0.8 + 0.2 * twinkle), p.rot);
+        const tw0 = 0.5 + 0.5 * Math.sin(p.ph);
+        const twinkle = 0.55 + 0.45 * tw0;
+        const sz = (p.r + near * 3) * (0.82 + 0.18 * twinkle);
+        if (inBlock(p.x, p.y, sz * 2)) continue;
+        if (p.r > 2) {
+          const k = Math.min(1, near * 1.4);
+          ctx.fillStyle = 'rgba(' + Math.round(170 - 107 * k) + ',' + Math.round(222 - 56 * k) + ',' + Math.round(224 - 50 * k) + ',' + ((0.5 + 0.4 * k) * twinkle) + ')';
+          star(p.x, p.y, sz, p.rot);
+        } else {
+          ctx.fillStyle = 'rgba(' + Math.round(140 - 77 * near) + ',' + Math.round(146 + 20 * near) + ',' + Math.round(150 + 24 * near) + ',' + ((0.22 + 0.35 * near) * twinkle + 0.08) + ')';
+          ctx.beginPath(); ctx.arc(p.x, p.y, sz, 0, 6.2832); ctx.fill();
+        }
       }
+      if (++blockTick % 60 === 0) computeBlocks();
       for (const m of motes) {
         m.y += m.sp; m.sw += 0.012;
         if (m.y - m.r > h) { m.y = -4; m.x = Math.random() * w; }
+        if (inBlock(m.x, m.y, 4)) continue;
         ctx.beginPath();
-        ctx.fillStyle = 'rgba(26,110,116,0.15)';
+        ctx.fillStyle = 'rgba(140,146,150,0.3)';
         ctx.arc(m.x + Math.sin(m.sw) * 7 * m.sa, m.y, m.r, 0, 6.283);
         ctx.fill();
       }
@@ -455,6 +595,59 @@ class Component extends DCLogic {
     frame();
     return true;
   }
+  railItems = [
+    { key: 'About me', bg: '#FFFFFF' },
+    { key: 'How I work', bg: '#F2F8F8' },
+    { key: 'Questions', bg: '#FBF8F1' },
+    { key: 'Memories', bg: '#F5F4EF' },
+    { key: "Let's talk", bg: '#FFFFFF' }
+  ];
+
+  setRail(key) {
+    const i = this.railItems.findIndex(r => r.key === key);
+    if (i < 0 || i === this._railTarget) return;
+    const dir = i > (this._railTarget ?? 0) ? 1 : -1;
+    this._railTarget = i;
+    clearTimeout(this._railT);
+    this.setState({ railPhase: 'out', railDir: dir, railBgIdx: i });
+    this._railT = setTimeout(() => {
+      this.setState({ railIdx: i, railPhase: 'pre' });
+      requestAnimationFrame(() => requestAnimationFrame(() => this.setState({ railPhase: 'in' })));
+    }, 230);
+  }
+
+  startRail() {
+    if (this._railObs) return true;
+    const els = Array.from(document.querySelectorAll('[data-rail]'));
+    if (!els.length) return false;
+    this._railTarget = 0;
+    let queued = false;
+    const check = () => {
+      queued = false;
+      const vh = window.innerHeight;
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+        return this.setRail(this.railItems[this.railItems.length - 1].key);
+      }
+      const probe = vh * 0.35;
+      let key = els[0].dataset.rail;
+      for (const el of els) { if (el.getBoundingClientRect().top <= probe) key = el.dataset.rail; }
+      this.setRail(key);
+    };
+    this._railEnd = () => { if (!queued) { queued = true; requestAnimationFrame(check); } };
+    this._railObs = new IntersectionObserver(this._railEnd, { threshold: [0, 0.25, 0.5, 0.75, 1] });
+    els.forEach(e => this._railObs.observe(e));
+    window.addEventListener('scroll', this._railEnd, { passive: true });
+    window.addEventListener('resize', this._railEnd);
+    check();
+    return true;
+  }
+
+  tickClock = () => {
+    try {
+      this.setState({ laTime: new Intl.DateTimeFormat('en-US', { timeZone: 'America/Los_Angeles', hour: 'numeric', minute: '2-digit' }).format(new Date()) });
+    } catch (e) {}
+  };
+
   typePhrases = ['something people feel.', 'something worth talking about.', 'the next one together.'];
 
   startTyping() {
@@ -476,14 +669,27 @@ class Component extends DCLogic {
   toggleSound = () => {
     const on = !this.state.soundOn;
     this.setState({ soundOn: on });
-    if (on) { this.initSpotify(); if (this._ctrl) this._ctrl.play(); }
-    else if (this._ctrl) this._ctrl.pause();
+    if (on) { this.initSpotify(); if (this._ctrl && this._hoverTrack) this.playTrack(this._hoverTrack); }
+    else { this._nowTrack = null; if (this._ctrl) this._ctrl.pause(); }
+  };
+
+  enableSoundFor = (id) => {
+    this._hoverTrack = id;
+    if (!this.state.soundOn) { this.setState({ soundOn: true }); this.initSpotify(); }
+    this._soundArmed = true;
+    this.playTrack(id, true);
+  };
+
+  stopTrack = () => {
+    this._hoverTrack = null;
+    clearTimeout(this._pauseT);
+    this._pauseT = setTimeout(() => { if (!this._hoverTrack && this._ctrl) { this._ctrl.pause(); this._paused = true; } }, 180);
   };
 
   initSpotify() {
     const build = API => {
       if (this._ctrl || !this.embedRef.current) return;
-      API.createController(this.embedRef.current, { uri: 'spotify:track:0yO9QD2Ga7eUzqnNYsSSPo', width: 380, height: 152 }, ctrl => { this._ctrl = ctrl; });
+      API.createController(this.embedRef.current, { uri: 'spotify:track:' + (this._hoverTrack || '0yO9QD2Ga7eUzqnNYsSSPo'), width: 300, height: 80 }, ctrl => { this._ctrl = ctrl; this._nowTrack = null; ctrl.addListener('ready', () => { if (this._hoverTrack && this.state.soundOn) this.playTrack(this._hoverTrack, true); }); });
     };
     if (window.__spotifyIframeAPI) return build(window.__spotifyIframeAPI);
     const prev = window.onSpotifyIframeApiReady;
@@ -501,9 +707,12 @@ class Component extends DCLogic {
     }
   }
 
-  playTrack = (id) => {
-    if (!this.state.soundOn || !this._ctrl || this._nowTrack === id) return;
-    this._nowTrack = id;
+  playTrack = (id, force) => {
+    this._hoverTrack = id;
+    clearTimeout(this._pauseT);
+    if ((!this.state.soundOn && !force) || !this._ctrl) return;
+    if (this._nowTrack === id) { if (this._paused) { this._ctrl.resume(); this._paused = false; } return; }
+    this._nowTrack = id; this._paused = false;
     this._ctrl.loadUri('spotify:track:' + id);
     this._ctrl.play();
   };
@@ -542,8 +751,9 @@ class Component extends DCLogic {
       };
       el.addEventListener('pointerup', end);
       el.addEventListener('pointercancel', end);
-      el.addEventListener('pointerenter', () => { this.setState({ nowTrack: (this._polas.indexOf(el) % 5) + 1 }); this.playTrack(el.dataset.track); });
-      el.addEventListener('pointerleave', () => this.setState({ nowTrack: 0 }));
+      el.addEventListener('pointerenter', () => { this.setState({ nowTrack: (this._polas.indexOf(el) % 4) + 1 }); this.playTrack(el.dataset.track); });
+      el.addEventListener('click', () => { if (!this._soundArmed || !this.state.soundOn) this.enableSoundFor(el.dataset.track); });
+      el.addEventListener('pointerleave', () => { this.setState({ nowTrack: 0 }); this.stopTrack(); });
     });
   }
 
@@ -617,7 +827,7 @@ class Component extends DCLogic {
     for (let i = 0; i < 5; i++) {
       const s = 24 - i * 3.2;
       const d = document.createElement('div');
-      d.style.cssText = 'position:fixed;top:0;left:0;width:' + s + 'px;height:' + s + 'px;margin:' + (-s / 2) + 'px 0 0 ' + (-s / 2) + 'px;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Cpath%20d%3D%27M50%207L61%2038H94L67%2057L77%2090L50%2070L23%2090L33%2057L6%2038H39Z%27%20fill%3D%27black%27%20stroke%3D%27black%27%20stroke-width%3D%2714%27%20stroke-linejoin%3D%27round%27%20stroke-linecap%3D%27round%27%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Cpath%20d%3D%27M50%207L61%2038H94L67%2057L77%2090L50%2070L23%2090L33%2057L6%2038H39Z%27%20fill%3D%27black%27%20stroke%3D%27black%27%20stroke-width%3D%2714%27%20stroke-linejoin%3D%27round%27%20stroke-linecap%3D%27round%27%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;background:#3FA6AE;opacity:0;mix-blend-mode:multiply;transition:opacity .3s ease';
+      d.style.cssText = 'position:fixed;top:0;left:0;width:' + s + 'px;height:' + s + 'px;margin:' + (-s / 2) + 'px 0 0 ' + (-s / 2) + 'px;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Cpath%20d%3D%27M50%207L61%2038H94L67%2057L77%2090L50%2070L23%2090L33%2057L6%2038H39Z%27%20fill%3D%27black%27%20stroke%3D%27black%27%20stroke-width%3D%2714%27%20stroke-linejoin%3D%27round%27%20stroke-linecap%3D%27round%27%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Cpath%20d%3D%27M50%207L61%2038H94L67%2057L77%2090L50%2070L23%2090L33%2057L6%2038H39Z%27%20fill%3D%27black%27%20stroke%3D%27black%27%20stroke-width%3D%2714%27%20stroke-linejoin%3D%27round%27%20stroke-linecap%3D%27round%27%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;background:linear-gradient(120deg,#FDFEFF 0%,#A9B2BE 18%,#F1F4F8 34%,#6C7582 52%,#E3E8EE 68%,#8E97A3 84%,#FAFBFD 100%);background-size:260% 260%;animation:liquidMetal 3.2s ease-in-out infinite;filter:drop-shadow(0 2px 3px rgba(14,15,16,0.35));opacity:0;transition:opacity .3s ease';
       host.appendChild(d);
       this._trail.push({ el: d, x: null, y: null, ease: 0.15 - i * 0.021, alpha: 0.28 - i * 0.05 });
     }
@@ -649,14 +859,53 @@ class Component extends DCLogic {
     apply();
   }
 
+  bflyHostRef = React.createRef();
+
+  startPolaroidButterflies() {
+    const host = this.bflyHostRef.current;
+    if (!host || this._bflyLive) return;
+    const sec = host.parentElement;
+    const els = Array.from(host.querySelectorAll('[data-bfly-follow]'));
+    if (!sec || !els.length) return;
+    this._bflyLive = true;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const coarse = window.matchMedia('(hover: none), (pointer: coarse)').matches;
+    const rest = [[0.05, 0.06], [0.95, 0.12], [0.88, 0.78]];
+    const offs = [[0, 0], [-46, 30], [40, 38]];
+    const ease = [0.14, 0.085, 0.06];
+    const b = els.map((el, i) => ({ el, x: null, y: null, rot: 0 }));
+    let ptr = null;
+    const onMove = (e) => { const r = sec.getBoundingClientRect(); ptr = { x: e.clientX - r.left, y: e.clientY - r.top }; };
+    const onLeave = () => { ptr = null; };
+    if (!coarse && !reduce) { sec.addEventListener('pointermove', onMove); sec.addEventListener('pointerleave', onLeave); }
+    this._bflyCleanup = () => { sec.removeEventListener('pointermove', onMove); sec.removeEventListener('pointerleave', onLeave); };
+    const tick = () => {
+      const w = sec.clientWidth, h = sec.clientHeight;
+      b.forEach((it, i) => {
+        const tx = ptr ? ptr.x + offs[i][0] : rest[i][0] * w;
+        const ty = ptr ? ptr.y + offs[i][1] : rest[i][1] * h;
+        if (it.x == null) { it.x = tx; it.y = ty; }
+        const dx = (tx - it.x) * (reduce ? 1 : ease[i]), dy = (ty - it.y) * (reduce ? 1 : ease[i]);
+        it.x += dx; it.y += dy;
+        it.rot += (Math.max(-35, Math.min(35, dx * 2.2)) - it.rot) * 0.12;
+        it.el.style.transform = 'translate(' + it.x.toFixed(1) + 'px,' + it.y.toFixed(1) + 'px) rotate(' + it.rot.toFixed(1) + 'deg)';
+      });
+      this._bflyRaf = requestAnimationFrame(tick);
+    };
+    tick();
+  }
+
   componentDidMount() {
     this._enterTimer = setTimeout(() => this.setState({ entered: true }), 20);
     this.startTyping();
+    this.tickClock();
+    this._clockI = setInterval(this.tickClock, 20000);
+    setTimeout(() => this.startRail(), 60);
     let tries = 0;
     const boot = () => {
       const ok = this.startStars() !== false && this._starsLive === true;
       const okT = this.startTrail() !== false;
-      this.initStickerDrag(); this.startFall(); this.initPolaroidDrag();
+      this.initStickerDrag(); this.startFall(); this.initPolaroidDrag(); this.startPolaroidButterflies(); this.startAboutLiquid();
       if ((!ok || !okT) && tries++ < 20) setTimeout(boot, 120);
     };
     setTimeout(boot, 60);
@@ -664,6 +913,14 @@ class Component extends DCLogic {
 
   componentWillUnmount() {
     clearTimeout(this._typeT);
+    if (this._bflyRaf) cancelAnimationFrame(this._bflyRaf);
+    if (this._alqRaf) cancelAnimationFrame(this._alqRaf);
+    if (this._alqCleanup) this._alqCleanup();
+    if (this._bflyCleanup) this._bflyCleanup();
+    clearTimeout(this._railT);
+    clearInterval(this._clockI);
+    if (this._railObs) this._railObs.disconnect();
+    if (this._railEnd) window.removeEventListener('scroll', this._railEnd);
     if (this._starRaf) cancelAnimationFrame(this._starRaf);
     if (this._starRo) this._starRo.disconnect();
     if (this._starMove) window.removeEventListener('pointermove', this._starMove);
@@ -722,7 +979,18 @@ class Component extends DCLogic {
     const cssRadius = shape === 'Circle' ? '50%' : (shape === 'Arch' ? '0 0 999px 999px / 0 0 999px 999px' : p.radius + 'px');
     const idx = this.state.portraitIndex;
     const dotColor = (i) => i === idx ? accent : '#d8d2c8';
+    const ri = this.railItems[this.state.railIdx] || this.railItems[0];
+    const rb = this.railItems[this.state.railBgIdx ?? this.state.railIdx] || ri;
+    const ph = this.state.railPhase, rd = this.state.railDir;
     return {
+      bflyHostRef: this.bflyHostRef,
+      railLabel: ri.key,
+      railNum: String(this.state.railIdx + 1).padStart(2, '0'),
+      railBg: rb.bg,
+      railOpacity: ph === 'in' ? 1 : 0,
+      railTransform: ph === 'out' ? 'translateY(' + (-16 * rd) + 'px)' : (ph === 'pre' ? 'translateY(' + (16 * rd) + 'px)' : 'translateY(0)'),
+      railTransition: ph === 'pre' ? 'none' : 'opacity .3s ease, transform .45s cubic-bezier(.2,.8,.2,1)',
+      laTime: this.state.laTime,
       toggleFaq0: this.toggleFaq(0),
       toggleFaq1: this.toggleFaq(1),
       toggleFaq2: this.toggleFaq(2),
@@ -746,6 +1014,7 @@ class Component extends DCLogic {
       resetStickers: this.resetStickers,
       starsRef: this.starsRef,
       starHostRef: this.starHostRef,
+      aboutLiquidRef: this.aboutLiquidRef,
       aboutCursorRef: this.aboutCursorRef,
       trailRef: this.trailRef,
       vignetteRef: this.vignetteRef,
@@ -785,9 +1054,9 @@ class Component extends DCLogic {
       resetPolaroids: this.resetPolaroids,
       embedRef: this.embedRef,
       toggleSound: this.toggleSound,
-      embedW: this.state.soundOn ? '380px' : '0px',
-      embedH: this.state.soundOn ? '152px' : '0px',
-      soundLabel: this.state.soundOn ? '♪ Sound on — hover a photo' : '♪ Turn sound on',
+      embedW: this.state.soundOn ? '300px' : '0px',
+      embedH: this.state.soundOn ? '80px' : '0px',
+      soundLabel: this.state.soundOn ? '♪ Sound on · hover a photo to play' : '♪ Turn sound on (or click a photo)',
       soundColor: this.state.soundOn ? '#12565B' : 'rgba(14,15,16,0.45)',
       d0: nt === 0 ? 1 : 0,
       d1: nt === 1 ? 1 : 0,
