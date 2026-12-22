@@ -24,6 +24,7 @@
     @keyframes bflyFlap { 0%, 100% { transform: scaleX(1); } 50% { transform: scaleX(0.3); } }
     @keyframes bflyFloat { 0%, 100% { transform: translate(0,0) rotate(-12deg); } 50% { transform: translate(-6px,-10px) rotate(-4deg); } }
     @media (prefers-reduced-motion: reduce) { [data-bfly], [data-bfly] * { animation: none !important; } }
+    
     @media (max-width: 760px) { [data-hide-sm] { display: none !important; } [data-rail-label] { top: 86px !important; } }
     body, body * { cursor: none !important; }
     #contact, #contact *, footer, footer * { cursor: auto !important; }
@@ -83,6 +84,7 @@
       <p style="font-family: 'Manrope',sans-serif; font-size: 15px; line-height: 1.7; color: #3A3B40; margin: 0; text-wrap: pretty">My design journey began when I co-founded AALLY with my twin sister, a web platform dedicated to raising awareness about anti-Asian violence and offering resources to the AAPI community. I had never done anything like this before. It was just the two of us and an idea, yet I had the passion and drive to <strong>create something meaningful</strong> for a community we cared about. What began as a simple idea grew into a love for building products that drive meaningful change, turning <strong>fear into purpose</strong>.</p><p style="font-family: 'Manrope',sans-serif; font-size: 15px; line-height: 1.7; color: #3A3B40; margin: 0; text-wrap: pretty">To this day, this experience has shaped how I lead, collaborate with other designers, and approach every design project with a desire to make an impact. Whenever I start designing a new website or app, I think of my sister, the person I began this journey with.</p>
     </div>
   </div><div style="position:relative;z-index:2;display:flex;flex-direction:column;justify-content:flex-start;padding-top:48px;gap:14px;align-items:flex-start">
+  
   <div style="position:relative;width:100%;max-width:430px;aspect-ratio:388/481;box-shadow:0 18px 40px -12px rgba(14,15,16,0.28), 0 4px 12px rgba(14,15,16,0.10), 0 0 60px 0 {{ accentColor }}4d;border:1px solid rgba(14,15,16,0.10);border-radius:{{ portraitCssRadius }};overflow:hidden">
     <div style="position:absolute;inset:0;width:100%;height:100%;opacity:{{ portraitOpacity1 }};pointer-events:{{ portraitEvents1 }};transition:opacity 0.4s ease;background:url(&quot;./uploads/024F0EC4-3E97-4F79-9FE7-58FFF08A9B28_1_105_c.jpeg&quot;) center / cover no-repeat"></div>
     <div style="position:absolute;inset:0;width:100%;height:100%;opacity:{{ portraitOpacity2 }};pointer-events:{{ portraitEvents2 }};transition:opacity 0.4s ease;background:url(&quot;./uploads/FAE7EE9C-3FE8-4EF8-ACEA-70C0F9201938_1_105_c.jpeg&quot;) center / cover no-repeat"></div>
@@ -104,6 +106,52 @@
   </div>
 <div style="font-size: 30px; line-height: 1; font-family: 'Space Grotesk',sans-serif; position: absolute; left: 9px; top: 733px; width: 448px; height: 38px"><i></i></div></section>
 
+<section data-fall="1" data-rail="Involvement" style="padding:0 5vw 40px;max-width:1200px;margin:0 auto;will-change:transform,opacity">
+  <p style="font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:500;letter-spacing:0.22em;text-transform:uppercase;color:#8A8B90;margin:0 0 10px">Communities</p>
+  <h3 style="font-family:'Space Grotesk',sans-serif;font-style:normal;font-weight:500;font-size:clamp(30px,4vw,44px);margin:0 0 48px;color:#0E0F10;letter-spacing:0;transition:letter-spacing .55s cubic-bezier(.2,.8,.2,1)" style-hover="letter-spacing:0.04em">Where I build, lead, and learn</h3>
+  <div style="margin-bottom:56px">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px 56px;align-items:start;margin-bottom:28px">
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <h4 style="font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:clamp(26px,3vw,34px);line-height:1.1;color:#0E0F10;margin:0">Davis Design Interactive</h4>
+        <p style="font-family:'Manrope',sans-serif;font-size:16px;line-height:1.7;color:#5C5D63;margin:4px 0 0;max-width:680px;text-wrap:pretty">As Fellowship Program Manager, I lead design education for our fellowship program, hosting hands-on workshops and mentoring student designers as they grow their UI/UX skills.</p>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px">
+      <figure style="margin:0;display:flex;flex-direction:column;gap:12px">
+        <div style="position:relative;width:100%;aspect-ratio:4/3;border-radius:16px;overflow:hidden;box-shadow:0 14px 30px -18px rgba(14,15,16,0.35);transition:transform .45s cubic-bezier(.22,.61,.36,1)" style-hover="transform:translateY(-6px)"><image-slot id="inv-di-2" src="./uploads/inv-di-2.webp" shape="rounded" radius="16" fit="cover" placeholder="Exec board photo" style="position:absolute;inset:0;width:100%;height:100%"></image-slot></div>
+        <figcaption style="font-family:'Manrope',sans-serif;font-size:14px;line-height:1.45;color:#6B6C72">My favorite people to build with (our DI board)</figcaption>
+      </figure>
+      <figure style="margin:0;display:flex;flex-direction:column;gap:12px">
+        <div style="position:relative;width:100%;aspect-ratio:4/3;border-radius:16px;overflow:hidden;box-shadow:0 14px 30px -18px rgba(14,15,16,0.35);transition:transform .45s cubic-bezier(.22,.61,.36,1)" style-hover="transform:translateY(-6px)"><image-slot id="inv-di-3" src="./uploads/inv-di-3.webp" shape="rounded" radius="16" fit="cover" placeholder="Event photo" style="position:absolute;inset:0;width:100%;height:100%"></image-slot></div>
+        <figcaption style="font-family:'Manrope',sans-serif;font-size:14px;line-height:1.45;color:#6B6C72">Presentation Night with my fellows and co-lead, Nathan!</figcaption>
+      </figure>
+    </div>
+  </div>
+  <div style="border-top:1px solid #E2E2DD;padding-top:56px;margin-bottom:56px">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px 56px;align-items:start;margin-bottom:28px">
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <h4 style="font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:clamp(26px,3vw,34px);line-height:1.1;color:#0E0F10;margin:0">The IDEA Initiative</h4>
+        <p style="font-family:'Manrope',sans-serif;font-size:16px;line-height:1.7;color:#5C5D63;margin:4px 0 0;max-width:680px;text-wrap:pretty">As an Undergraduate Design Research Intern, I contribute to design research at The IDEA Initiative.</p>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px">
+      <figure style="margin:0;display:flex;flex-direction:column;gap:12px">
+        <div style="position:relative;width:100%;aspect-ratio:4/3;border-radius:16px;overflow:hidden;box-shadow:0 14px 30px -18px rgba(14,15,16,0.35);transition:transform .45s cubic-bezier(.22,.61,.36,1)" style-hover="transform:translateY(-6px)"><image-slot id="inv-idea" src="./uploads/inv-idea.webp" shape="rounded" radius="16" fit="cover" placeholder="Research photo" style="position:absolute;inset:0;width:100%;height:100%"></image-slot></div>
+        <figcaption style="font-family:'Manrope',sans-serif;font-size:14px;line-height:1.45;color:#6B6C72">Add a caption</figcaption>
+      </figure>
+    </div>
+  </div>
+  <div style="border-top:1px solid #E2E2DD;padding-top:56px;margin-bottom:56px">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px 56px;align-items:start;margin-bottom:28px">
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <h4 style="font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:clamp(26px,3vw,34px);line-height:1.1;color:#0E0F10;margin:0">AALLY</h4>
+        <p style="font-family:'Space Grotesk',sans-serif;font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#12565B;margin:0">Co-founder</p>
+        <p style="font-family:'Manrope',sans-serif;font-size:16px;line-height:1.7;color:#5C5D63;margin:4px 0 0;max-width:680px;text-wrap:pretty">I co-founded AALLY with my twin sister, an informative website that spread awareness of AAPI hate crimes during the COVID-19 pandemic, encouraged allyship, and shared resources with AAPI communities in need.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section data-fall="1" data-rail="How I work" style="padding:0 5vw 90px;max-width:1200px;margin:0 auto;will-change:transform,opacity">
   <h3 style="font-family:'Space Grotesk',sans-serif;font-style:normal;font-weight:500;font-size:30px;margin:0 0 32px;color:#0E0F10;letter-spacing:0;transition:letter-spacing .55s cubic-bezier(.2,.8,.2,1)" style-hover="letter-spacing:0.06em">How I work (and play)</h3>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px;align-items:start">
@@ -122,79 +170,28 @@
   </div>
 </section>
 
-<section data-fall="1" data-rail="Questions" style="padding:0 5vw 20px;max-width:900px;margin:0 auto;will-change:transform,opacity">
-  <h3 style="font-family:'Space Grotesk',sans-serif;font-style:normal;font-weight:500;font-size:30px;margin:0 0 32px;color:#0E0F10;letter-spacing:0;transition:letter-spacing .55s cubic-bezier(.2,.8,.2,1)" style-hover="letter-spacing:0.06em">Frequently “Alyse-ed” Questions</h3>
-  <div style="display:flex;flex-direction:column">
-    <div style="border-top:1px solid #DEDED9">
-      <div onClick="{{ toggleFaq0 }}" style="display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;cursor:pointer">
-        <span style="font-family:'Manrope',sans-serif;font-weight:600;font-size:17px;color:#0E0F10">How did you get into design?</span>
-        <span style="font-family:'Manrope',sans-serif;font-size:20px;color:{{ accentColor }};transition:transform 0.3s ease;transform:rotate({{ faqRotate0 }}deg);flex-shrink:0">+</span>
-      </div>
-      <div style="max-height:{{ faqMaxHeight0 }};overflow:hidden;transition:max-height 0.35s ease">
-        <p style="font-family:'Manrope',sans-serif;font-size:15px;line-height:1.7;color:#3A3B40;margin:0 0 24px;text-wrap:pretty">The summer before my freshman year at UC Davis, I applied as a biological sciences major — but didn't feel confident nor passionate about pursuing a career in the medical field. I decided to explore other options and discovered that Davis actually had a strong design program. My prior web design experience encouraged me to pursue UI/UX design, which helped me realize how much I enjoy building products and visual experiences rooted in empathy, community impact, and belonging.</p>
-      </div>
-    </div>
-    <div style="border-top:1px solid #DEDED9">
-      <div onClick="{{ toggleFaq1 }}" style="display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;cursor:pointer">
-        <span style="font-family:'Manrope',sans-serif;font-weight:600;font-size:17px;color:#0E0F10">What is your design philosophy?</span>
-        <span style="font-family:'Manrope',sans-serif;font-size:20px;color:{{ accentColor }};transition:transform 0.3s ease;transform:rotate({{ faqRotate1 }}deg);flex-shrink:0">+</span>
-      </div>
-      <div style="max-height:{{ faqMaxHeight1 }};overflow:hidden;transition:max-height 0.35s ease">
-        <div style="margin:0 0 24px;display:flex;flex-direction:column;gap:14px">
-          <p style="font-family:'Manrope',sans-serif;font-size:15px;line-height:1.7;color:#3A3B40;margin:0;text-wrap:pretty">Design is just care with better tools. Every screen or experience I design is an opportunity to make the user's day easier and better — so I try to design with care, stay attentive, and embrace the iterations.</p>
-          <p style="font-family:'Manrope',sans-serif;font-size:15px;line-height:1.7;color:#3A3B40;margin:0;text-wrap:pretty">I do my best to ask questions, especially the stupid ones. I'm still a work-in-progress, but I've learned how asking for feedback and clarification can impact the quality of my work.</p>
-          <p style="font-family:'Manrope',sans-serif;font-size:15px;line-height:1.7;color:#3A3B40;margin:0;text-wrap:pretty">Treat mistakes as a part of the process. Embrace the failures and grow from them rather than ignoring them.</p>
-          <p style="font-family:'Manrope',sans-serif;font-size:15px;line-height:1.7;color:#3A3B40;margin:0;text-wrap:pretty">Lastly, I enjoy embracing every single opportunity to continue growing and shaping myself into the best designer I can be.</p>
-        </div>
-      </div>
-    </div>
-    <div style="border-top:1px solid #DEDED9">
-      <div onClick="{{ toggleFaq2 }}" style="display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;cursor:pointer">
-        <span style="font-family:'Manrope',sans-serif;font-weight:600;font-size:17px;color:#0E0F10">Be honest: how many tabs do you have open right now?</span>
-        <span style="font-family:'Manrope',sans-serif;font-size:20px;color:{{ accentColor }};transition:transform 0.3s ease;transform:rotate({{ faqRotate2 }}deg);flex-shrink:0">+</span>
-      </div>
-      <div style="max-height:{{ faqMaxHeight2 }};overflow:hidden;transition:max-height 0.35s ease">
-        <p style="font-family:'Manrope',sans-serif;font-size:15px;line-height:1.7;color:#3A3B40;margin:0 0 24px;text-wrap:pretty">Too many to the point that my laptop overheats and crashes every few hours. Seriously.</p>
-      </div>
-    </div>
-    <div style="border-top:1px solid #DEDED9;border-bottom:1px solid #DEDED9">
-      <div onClick="{{ toggleFaq3 }}" style="display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;cursor:pointer">
-        <span style="font-family:'Manrope',sans-serif;font-weight:600;font-size:17px;color:#0E0F10">Sweet or savory?</span>
-        <span style="font-family:'Manrope',sans-serif;font-size:20px;color:{{ accentColor }};transition:transform 0.3s ease;transform:rotate({{ faqRotate3 }}deg);flex-shrink:0">+</span>
-      </div>
-      <div style="max-height:{{ faqMaxHeight3 }};overflow:hidden;transition:max-height 0.35s ease">
-        <p style="font-family:'Manrope',sans-serif;font-size:15px;line-height:1.7;color:#3A3B40;margin:0 0 24px;text-wrap:pretty">I have a major sweet tooth — can you guess my favorite dessert? Here's a hint: translates to "pick me up" in Italian 👩🏻‍🍳</p>
-      </div>
-    </div>
-  </div>
-</section>
-
 <section data-fall="1" data-rail="Memories" style="padding: 80px 5vw 0; max-width: 1019px; margin: 0 auto; position: relative; will-change:transform,opacity">
   <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:0 0 24px">
     <div>
     <h3 style="font-family:'Space Grotesk',sans-serif;font-style:normal;font-weight:500;font-size:30px;margin:0;color:#0E0F10;letter-spacing:0;transition:letter-spacing .55s cubic-bezier(.2,.8,.2,1)" style-hover="letter-spacing:0.06em">I associate every memory with a song.</h3>
-      <p style="font-family:'Manrope',sans-serif;font-size:14px;line-height:1.5;color:#6B6C72;margin:7px 0 0">It's how I design too. I start with the feeling I want someone to remember, then build the experience around it.</p>
+      <p style="font-family:'Manrope',sans-serif;font-size:14px;line-height:1.5;color:#6B6C72;margin:7px 0 0">It's how I design too. I start with the feeling I want someone to remember, then build the experience around it. Hover over the photos to hear the song behind each memory.</p>
     </div>
     <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap">
       <span onClick="{{ toggleSound }}" style="display:inline-flex;align-items:center;gap:7px;font-family:'Space Grotesk',sans-serif;font-size:11px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:{{ soundColor }};cursor:pointer;transition:color .3s ease;white-space:nowrap" style-hover="color:#12565B">{{ soundLabel }}</span>
-      <span onClick="{{ resetPolaroids }}" style="font-family:'Space Grotesk',sans-serif;font-size:11px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:rgba(14,15,16,0.45);cursor:pointer;transition:color .3s ease;white-space:nowrap" style-hover="color:#12565B">↺ Rehang the photos</span>
       <div ref="{{ embedRef }}" style="width:{{ embedW }};max-width:100%;height:{{ embedH }};flex-shrink:0;border-radius:12px;overflow:hidden;transition:height .4s cubic-bezier(.22,.61,.36,1)"></div>
     </div>
   </div>
 </section>
 
 <section data-fall="1" data-rail="Memories" style="padding:0 5vw 100px;max-width:1200px;margin:0 auto;position:relative;will-change:transform,opacity">
-  <div ref="{{ bflyHostRef }}" aria-hidden="true" style="position:absolute;inset:0;z-index:20;pointer-events:none;overflow:visible">
-    <div data-bfly="1" data-bfly-follow="0" style="position:absolute;left:0;top:0;width:54px;height:54px;margin:-27px 0 0 -27px;will-change:transform"><div style="animation:bflyFloat 3.6s ease-in-out 0.0s infinite"><svg viewBox="0 0 100 100" width="54" height="54" style="display:block;overflow:visible;filter:drop-shadow(0 6px 10px rgba(14,15,16,0.18))"><g style="transform-origin:50px 50px;animation:bflyFlap .85s ease-in-out infinite"><path d="M49 48 C38 22 12 14 9 30 C6 45 26 52 49 52 Z" fill="#7DD3D8" stroke="#1A6E74" stroke-width="2.5" stroke-linejoin="round"></path><path d="M49 53 C30 55 16 70 24 80 C32 89 45 74 49 58 Z" fill="#3FA6AE" stroke="#1A6E74" stroke-width="2.5" stroke-linejoin="round"></path><path d="M51 48 C62 22 88 14 91 30 C94 45 74 52 51 52 Z" fill="#7DD3D8" stroke="#1A6E74" stroke-width="2.5" stroke-linejoin="round"></path><path d="M51 53 C70 55 84 70 76 80 C68 89 55 74 51 58 Z" fill="#3FA6AE" stroke="#1A6E74" stroke-width="2.5" stroke-linejoin="round"></path><circle cx="24" cy="31" r="4" fill="#FFFFFF" opacity="0.8"></circle><circle cx="76" cy="31" r="4" fill="#FFFFFF" opacity="0.8"></circle></g><rect x="47.5" y="40" width="5" height="30" rx="2.5" fill="#0E0F10"></rect><path d="M49 41 C46 33 42 29 38 27 M51 41 C54 33 58 29 62 27" fill="none" stroke="#0E0F10" stroke-width="2" stroke-linecap="round"></path></svg></div></div>
-    <div data-bfly="1" data-bfly-follow="1" style="position:absolute;left:0;top:0;width:40px;height:40px;margin:-20px 0 0 -20px;will-change:transform"><div style="animation:bflyFloat 4.3s ease-in-out 0.4s infinite"><svg viewBox="0 0 100 100" width="40" height="40" style="display:block;overflow:visible;filter:drop-shadow(0 6px 10px rgba(14,15,16,0.18))"><g style="transform-origin:50px 50px;animation:bflyFlap .7s ease-in-out infinite"><path d="M49 48 C38 22 12 14 9 30 C6 45 26 52 49 52 Z" fill="#FFD166" stroke="#1A6E74" stroke-width="2.5" stroke-linejoin="round"></path><path d="M49 53 C30 55 16 70 24 80 C32 89 45 74 49 58 Z" fill="#F2B84B" stroke="#1A6E74" stroke-width="2.5" stroke-linejoin="round"></path><path d="M51 48 C62 22 88 14 91 30 C94 45 74 52 51 52 Z" fill="#FFD166" stroke="#1A6E74" stroke-width="2.5" stroke-linejoin="round"></path><path d="M51 53 C70 55 84 70 76 80 C68 89 55 74 51 58 Z" fill="#F2B84B" stroke="#1A6E74" stroke-width="2.5" stroke-linejoin="round"></path><circle cx="24" cy="31" r="4" fill="#FFFFFF" opacity="0.8"></circle><circle cx="76" cy="31" r="4" fill="#FFFFFF" opacity="0.8"></circle></g><rect x="47.5" y="40" width="5" height="30" rx="2.5" fill="#0E0F10"></rect><path d="M49 41 C46 33 42 29 38 27 M51 41 C54 33 58 29 62 27" fill="none" stroke="#0E0F10" stroke-width="2" stroke-linecap="round"></path></svg></div></div>
-    <div data-bfly="1" data-bfly-follow="2" style="position:absolute;left:0;top:0;width:46px;height:46px;margin:-23px 0 0 -23px;will-change:transform"><div style="animation:bflyFloat 5.0s ease-in-out 0.8s infinite"><svg viewBox="0 0 100 100" width="46" height="46" style="display:block;overflow:visible;filter:drop-shadow(0 6px 10px rgba(14,15,16,0.18))"><g style="transform-origin:50px 50px;animation:bflyFlap .95s ease-in-out infinite"><path d="M49 48 C38 22 12 14 9 30 C6 45 26 52 49 52 Z" fill="#B9E8EA" stroke="#1A6E74" stroke-width="2.5" stroke-linejoin="round"></path><path d="M49 53 C30 55 16 70 24 80 C32 89 45 74 49 58 Z" fill="#7DD3D8" stroke="#1A6E74" stroke-width="2.5" stroke-linejoin="round"></path><path d="M51 48 C62 22 88 14 91 30 C94 45 74 52 51 52 Z" fill="#B9E8EA" stroke="#1A6E74" stroke-width="2.5" stroke-linejoin="round"></path><path d="M51 53 C70 55 84 70 76 80 C68 89 55 74 51 58 Z" fill="#7DD3D8" stroke="#1A6E74" stroke-width="2.5" stroke-linejoin="round"></path><circle cx="24" cy="31" r="4" fill="#FFFFFF" opacity="0.8"></circle><circle cx="76" cy="31" r="4" fill="#FFFFFF" opacity="0.8"></circle></g><rect x="47.5" y="40" width="5" height="30" rx="2.5" fill="#0E0F10"></rect><path d="M49 41 C46 33 42 29 38 27 M51 41 C54 33 58 29 62 27" fill="none" stroke="#0E0F10" stroke-width="2" stroke-linecap="round"></path></svg></div></div>
-  </div>
   <div style="display:flex;flex-direction:column;gap:70px;position:relative">
     <div style="position:relative">
       
+    <div data-hang-arrows="1" style="position:absolute;top:100%;left:0;right:0;margin-top:14px;display:flex;justify-content:center;gap:12px;z-index:25"><button type="button" onClick="{{ hangPrev }}" aria-label="Previous photos" style="position:relative;width:44px;height:44px;border-radius:50%;border:1px solid #E2E2DD;background:rgba(255,255,255,0.92);color:#0E0F10;font-family:'Space Grotesk',sans-serif;font-size:18px;line-height:1;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px -8px rgba(14,15,16,0.3);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:background .3s ease,color .3s ease" style-hover="background:#0E0F10;color:#FFFFFF">←</button>
+      <button type="button" onClick="{{ hangNext }}" aria-label="Next photos" style="position:relative;width:44px;height:44px;border-radius:50%;border:1px solid #E2E2DD;background:rgba(255,255,255,0.92);color:#0E0F10;font-family:'Space Grotesk',sans-serif;font-size:18px;line-height:1;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px -8px rgba(14,15,16,0.3);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:background .3s ease,color .3s ease" style-hover="background:#0E0F10;color:#FFFFFF">→</button></div>
     <div data-clothesline="1" ref="{{ setGalleryRef }}" style="position:relative;overflow:hidden;padding:0 0 12px;opacity:{{ galleryOpacity }};transition:opacity 0.7s ease">
       <div style="position:absolute;top:26px;left:0;right:0;height:2px;background:linear-gradient(90deg, #8a8378 0%, #8a8378 100%);box-shadow:0 1px 2px rgba(14,15,16,0.18)"></div>
-      <div data-hang-track="1" style="display:flex;width:max-content;animation:hangDrift 60s linear infinite;position:relative">
+      <div data-hang-track="1" style="display:flex;width:max-content;will-change:transform;position:relative">
 <div data-poladrag="1" data-track="0yO9QD2Ga7eUzqnNYsSSPo" style="position:relative;padding-top:22px;margin-right:22px">
           <div style="position:absolute;top:12px;left:50%;transform:translateX(-50%) rotate(-2deg);width:20px;height:9px;background:#8a8378;border-radius:2px;box-shadow:0 1px 3px rgba(0,0,0,0.35)"></div>
           <div style="background:#fff;border:1px solid #C9C9C3;padding:8px 8px 22px;box-shadow:0 16px 32px -18px rgba(14,15,16,0.25);transform:{{ card1Transform }};width:clamp(200px,24vw,260px);transition:transform 0.35s cubic-bezier(0.16,1,0.3,1), box-shadow 0.35s ease;cursor:pointer" style-hover="transform:translateY(-10px) scale(1.06) rotate(0deg);box-shadow:0 26px 46px -16px rgba(14,15,16,0.38)">
@@ -766,6 +763,38 @@ class Component extends DCLogic {
 
   resetPolaroids = () => { (this._polas || []).forEach(this.resetPolaroid); };
 
+  startHangScroll() {
+    if (this._hangLive) return;
+    const root = document.querySelector('[data-clothesline]');
+    const track = root && root.querySelector('[data-hang-track]');
+    if (!track) return;
+    this._hangLive = true;
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let pos = 0, pending = 0, hover = false, last = performance.now();
+    root.addEventListener('pointerenter', () => { hover = true; });
+    root.addEventListener('pointerleave', () => { hover = false; });
+    root.addEventListener('wheel', e => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) { e.preventDefault(); pos -= e.deltaX; } }, { passive: false });
+    this._hangNudge = (dir) => { const c = track.querySelector('[data-poladrag]'); const step = c ? c.offsetWidth + 22 : 280; pending -= dir * step; };
+    const tick = (now) => {
+      const dt = Math.min(64, now - last); last = now;
+      const half = track.scrollWidth / 2;
+      if (half > 0) {
+        if (!mq.matches && !hover) pos -= half / 60000 * dt;
+        const mv = mq.matches ? pending : pending * 0.14;
+        pos += mv; pending -= mv;
+        if (Math.abs(pending) < 0.3) { pos += pending; pending = 0; }
+        while (pos <= -half) pos += half;
+        while (pos > 0) pos -= half;
+        track.style.transform = 'translateX(' + pos.toFixed(2) + 'px)';
+      }
+      this._hangRaf = requestAnimationFrame(tick);
+    };
+    this._hangRaf = requestAnimationFrame(tick);
+  }
+
+  hangPrev = () => { if (this._hangNudge) this._hangNudge(-1); };
+  hangNext = () => { if (this._hangNudge) this._hangNudge(1); };
+
   resetSticker = (el) => {
     el.style.transition = 'transform .5s cubic-bezier(.34,1.4,.5,1)';
     el.style.transform = 'translate(0px,0px)';
@@ -871,23 +900,28 @@ class Component extends DCLogic {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const coarse = window.matchMedia('(hover: none), (pointer: coarse)').matches;
     const rest = [[0.05, 0.06], [0.95, 0.12], [0.88, 0.78]];
-    const offs = [[0, 0], [-46, 30], [40, 38]];
-    const ease = [0.14, 0.085, 0.06];
-    const b = els.map((el, i) => ({ el, x: null, y: null, rot: 0 }));
+    const b = els.map((el, i) => ({ el, x: null, y: null, vx: 0, vy: 0, rot: 0, ph: i * 2.1 }));
     let ptr = null;
     const onMove = (e) => { const r = sec.getBoundingClientRect(); ptr = { x: e.clientX - r.left, y: e.clientY - r.top }; };
     const onLeave = () => { ptr = null; };
     if (!coarse && !reduce) { sec.addEventListener('pointermove', onMove); sec.addEventListener('pointerleave', onLeave); }
     this._bflyCleanup = () => { sec.removeEventListener('pointermove', onMove); sec.removeEventListener('pointerleave', onLeave); };
+    const R = 190;
     const tick = () => {
       const w = sec.clientWidth, h = sec.clientHeight;
       b.forEach((it, i) => {
-        const tx = ptr ? ptr.x + offs[i][0] : rest[i][0] * w;
-        const ty = ptr ? ptr.y + offs[i][1] : rest[i][1] * h;
-        if (it.x == null) { it.x = tx; it.y = ty; }
-        const dx = (tx - it.x) * (reduce ? 1 : ease[i]), dy = (ty - it.y) * (reduce ? 1 : ease[i]);
-        it.x += dx; it.y += dy;
-        it.rot += (Math.max(-35, Math.min(35, dx * 2.2)) - it.rot) * 0.12;
+        it.ph += 0.008 + i * 0.002;
+        const hx = rest[i][0] * w + (reduce ? 0 : Math.sin(it.ph) * 26);
+        const hy = rest[i][1] * h + (reduce ? 0 : Math.cos(it.ph * 1.3) * 16);
+        if (it.x == null) { it.x = hx; it.y = hy; }
+        if (ptr) {
+          const dx = it.x - ptr.x, dy = it.y - ptr.y, d = Math.hypot(dx, dy) || 1;
+          if (d < R) { const f = (1 - d / R) * (1 - d / R) * 3.4; it.vx += (dx / d) * f; it.vy += (dy / d) * f; }
+        }
+        it.vx += (hx - it.x) * 0.006; it.vy += (hy - it.y) * 0.006;
+        it.vx *= 0.92; it.vy *= 0.92;
+        it.x = Math.max(10, Math.min(w - 10, it.x + it.vx)); it.y = Math.max(10, Math.min(h - 10, it.y + it.vy));
+        it.rot += (Math.max(-35, Math.min(35, it.vx * 6)) - it.rot) * 0.1;
         it.el.style.transform = 'translate(' + it.x.toFixed(1) + 'px,' + it.y.toFixed(1) + 'px) rotate(' + it.rot.toFixed(1) + 'deg)';
       });
       this._bflyRaf = requestAnimationFrame(tick);
@@ -905,7 +939,7 @@ class Component extends DCLogic {
     const boot = () => {
       const ok = this.startStars() !== false && this._starsLive === true;
       const okT = this.startTrail() !== false;
-      this.initStickerDrag(); this.startFall(); this.initPolaroidDrag(); this.startPolaroidButterflies(); this.startAboutLiquid();
+      this.initStickerDrag(); this.startFall(); this.initPolaroidDrag(); this.startHangScroll(); this.startAboutLiquid();
       if ((!ok || !okT) && tries++ < 20) setTimeout(boot, 120);
     };
     setTimeout(boot, 60);
@@ -914,6 +948,7 @@ class Component extends DCLogic {
   componentWillUnmount() {
     clearTimeout(this._typeT);
     if (this._bflyRaf) cancelAnimationFrame(this._bflyRaf);
+    if (this._hangRaf) cancelAnimationFrame(this._hangRaf);
     if (this._alqRaf) cancelAnimationFrame(this._alqRaf);
     if (this._alqCleanup) this._alqCleanup();
     if (this._bflyCleanup) this._bflyCleanup();
@@ -1052,6 +1087,8 @@ class Component extends DCLogic {
       bentoTr5: this.state.bentoIn ? 'translateY(0)' : 'translateY(26px)',
       setGalleryRef: this.setGalleryRef,
       resetPolaroids: this.resetPolaroids,
+      hangPrev: this.hangPrev,
+      hangNext: this.hangNext,
       embedRef: this.embedRef,
       toggleSound: this.toggleSound,
       embedW: this.state.soundOn ? '300px' : '0px',

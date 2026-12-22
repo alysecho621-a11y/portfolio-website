@@ -52,6 +52,10 @@
     @keyframes floatY { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
     @keyframes markRise { from { opacity: 0; transform: translateY(0.42em) rotate(3deg); } to { opacity: 1; transform: translateY(0) rotate(0); } }
     @keyframes caretBlink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+    @keyframes introStar { from { opacity: 0; transform: scale(0) rotate(-140deg); } to { opacity: 1; transform: scale(1) rotate(0deg); } }
+    @keyframes introTwinkle { 0%, 100% { opacity: .15; transform: scale(.6) rotate(0deg); } 50% { opacity: 1; transform: scale(1) rotate(45deg); } }
+    @keyframes introLoad { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    body[data-intro="on"] #top h1 > span { animation-play-state: paused !important; }
     @media (prefers-reduced-motion: reduce) { h1 span, [data-spin] { animation: none !important; } }
       @keyframes liquidMetal { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
 </style>
@@ -59,6 +63,25 @@
 
 
 
+
+<sc-if value="{{ introShow }}">
+<div onClick="{{ endIntro }}" style="position:fixed;inset:0;z-index:2000;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(120% 90% at 50% 40%,#0F3B44 0%,#082229 55%,#041318 100%);opacity:{{ introOpacity }};pointer-events:{{ introPointer }};transition:opacity .8s cubic-bezier(.4,0,.2,1) .1s;cursor:pointer">
+  <svg aria-hidden="true" viewBox="0 0 100 100" width="18" height="18" style="position:absolute;top:22%;left:18%;animation:introTwinkle 2.2s ease-in-out infinite"><path d="M50 0Q58 42 100 50Q58 58 50 100Q42 58 0 50Q42 42 50 0Z" fill="#CFF3F5"/></svg>
+  <svg aria-hidden="true" viewBox="0 0 100 100" width="12" height="12" style="position:absolute;top:30%;left:78%;animation:introTwinkle 2.6s ease-in-out .4s infinite"><path d="M50 0Q58 42 100 50Q58 58 50 100Q42 58 0 50Q42 42 50 0Z" fill="#CFF3F5"/></svg>
+  <svg aria-hidden="true" viewBox="0 0 100 100" width="10" height="10" style="position:absolute;top:68%;left:24%;animation:introTwinkle 1.9s ease-in-out .8s infinite"><path d="M50 0Q58 42 100 50Q58 58 50 100Q42 58 0 50Q42 42 50 0Z" fill="#CFF3F5"/></svg>
+  <svg aria-hidden="true" viewBox="0 0 100 100" width="20" height="20" style="position:absolute;top:72%;left:72%;animation:introTwinkle 2.4s ease-in-out .2s infinite"><path d="M50 0Q58 42 100 50Q58 58 50 100Q42 58 0 50Q42 42 50 0Z" fill="#CFF3F5"/></svg>
+  <svg aria-hidden="true" viewBox="0 0 100 100" width="8" height="8" style="position:absolute;top:15%;left:58%;animation:introTwinkle 2s ease-in-out 1s infinite"><path d="M50 0Q58 42 100 50Q58 58 50 100Q42 58 0 50Q42 42 50 0Z" fill="#CFF3F5"/></svg>
+  <svg aria-hidden="true" viewBox="0 0 100 100" width="11" height="11" style="position:absolute;top:48%;left:9%;animation:introTwinkle 2.8s ease-in-out .6s infinite"><path d="M50 0Q58 42 100 50Q58 58 50 100Q42 58 0 50Q42 42 50 0Z" fill="#CFF3F5"/></svg>
+  <svg aria-hidden="true" viewBox="0 0 100 100" width="13" height="13" style="position:absolute;top:44%;left:89%;animation:introTwinkle 2.3s ease-in-out 1.2s infinite"><path d="M50 0Q58 42 100 50Q58 58 50 100Q42 58 0 50Q42 42 50 0Z" fill="#CFF3F5"/></svg>
+  <div aria-hidden="true" style="width:78px;height:78px;margin-bottom:30px;opacity:{{ introStarOpacity }};transform:scale({{ introStarScale }});transition:transform .9s cubic-bezier(.7,0,.3,1),opacity .7s ease .15s"><div style="width:100%;height:100%;-webkit-mask:url(&quot;data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Cpath%20d%3D%27M50%207L61%2038H94L67%2057L77%2090L50%2070L23%2090L33%2057L6%2038H39Z%27%20fill%3D%27black%27%20stroke%3D%27black%27%20stroke-width%3D%2714%27%20stroke-linejoin%3D%27round%27%20stroke-linecap%3D%27round%27%2F%3E%3C%2Fsvg%3E&quot;) center/contain no-repeat;mask:url(&quot;data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Cpath%20d%3D%27M50%207L61%2038H94L67%2057L77%2090L50%2070L23%2090L33%2057L6%2038H39Z%27%20fill%3D%27black%27%20stroke%3D%27black%27%20stroke-width%3D%2714%27%20stroke-linejoin%3D%27round%27%20stroke-linecap%3D%27round%27%2F%3E%3C%2Fsvg%3E&quot;) center/contain no-repeat;background:linear-gradient(120deg,#FDFEFF 0%,#A9B2BE 18%,#F1F4F8 34%,#6C7582 52%,#E3E8EE 68%,#8E97A3 84%,#FAFBFD 100%);background-size:260% 260%;animation:liquidMetal 3.2s ease-in-out infinite,introStar 1s cubic-bezier(.22,.61,.36,1) backwards;filter:drop-shadow(0 0 18px rgba(125,211,216,0.55))"></div></div>
+  <div style="text-align:center;opacity:{{ introStarOpacity }};transform:translateY({{ introTextShift }}px);transition:opacity .5s ease,transform .6s ease">
+    <div style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:clamp(40px,7vw,84px);line-height:1;letter-spacing:-0.05em;color:#F2F4F7"><span style="display:inline-block;animation:riseIn .8s cubic-bezier(.22,.61,.36,1) .45s backwards">A</span><span style="display:inline-block;animation:riseIn .8s cubic-bezier(.22,.61,.36,1) .5s backwards">l</span><span style="display:inline-block;animation:riseIn .8s cubic-bezier(.22,.61,.36,1) .55s backwards">y</span><span style="display:inline-block;animation:riseIn .8s cubic-bezier(.22,.61,.36,1) .6s backwards">s</span><span style="display:inline-block;animation:riseIn .8s cubic-bezier(.22,.61,.36,1) .65s backwards">e</span>&nbsp;<span style="display:inline-block;animation:riseIn .8s cubic-bezier(.22,.61,.36,1) .75s backwards">C</span><span style="display:inline-block;animation:riseIn .8s cubic-bezier(.22,.61,.36,1) .8s backwards">h</span><span style="display:inline-block;animation:riseIn .8s cubic-bezier(.22,.61,.36,1) .85s backwards">o</span></div>
+    <div style="margin-top:18px;font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:500;letter-spacing:0.22em;text-transform:uppercase;color:#7DD3D8;animation:riseIn .8s cubic-bezier(.22,.61,.36,1) 1.05s backwards">Tech &amp; Entertainment Product Designer</div>
+    <div aria-hidden="true" style="width:160px;height:2px;margin:26px auto 0;border-radius:2px;overflow:hidden;background:rgba(242,244,247,0.14)"><div style="height:100%;background:#7DD3D8;transform-origin:left center;animation:introLoad 2.3s cubic-bezier(.65,0,.35,1) .2s both"></div></div>
+  </div>
+  <button onClick="{{ endIntro }}" style="position:absolute;bottom:28px;right:5vw;background:none;border:1px solid rgba(242,244,247,0.28);border-radius:999px;padding:9px 16px;font-family:'Space Grotesk',sans-serif;font-size:11px;font-weight:500;letter-spacing:0.16em;text-transform:uppercase;color:#B4BBC7;cursor:pointer">Skip intro</button>
+</div>
+</sc-if>
 
 <nav onMouseEnter="{{ heroCursorOn }}" onMouseLeave="{{ heroCursorOff }}" style="position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 16px;padding:18px 5vw;background:rgba(255,255,255,0.85);backdrop-filter:blur(12px)">
   <a href="#top" style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:22px;letter-spacing:-0.02em;color:#0E0F10;text-decoration:none">Alyse Cho</a>
@@ -486,7 +509,28 @@ class Component extends DCLogic {
     }
   }
 
-  componentDidMount() { this.startLiquid(); this.startDots(); this.initSpotify(); setTimeout(() => this.startHeroTrail(), 60); }
+  _introSkip = (() => { try { return sessionStorage.getItem('acIntroSeen') === '1' || window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } })();
+
+  startIntro() {
+    if (this._introSkip) return;
+    try { sessionStorage.setItem('acIntroSeen', '1'); } catch (e) {}
+    document.body.setAttribute('data-intro', 'on');
+    this._introKey = (e) => { if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') this.endIntro(); };
+    window.addEventListener('keydown', this._introKey);
+    this._introT = setTimeout(this.endIntro, 2700);
+  }
+
+  endIntro = () => {
+    if (this._introEnded) return;
+    this._introEnded = true;
+    clearTimeout(this._introT);
+    window.removeEventListener('keydown', this._introKey);
+    document.body.removeAttribute('data-intro');
+    this.setState({ introLeaving: true });
+    this._introT2 = setTimeout(() => this.setState({ introDone: true }), 950);
+  };
+
+  componentDidMount() { this.startIntro(); this.startLiquid(); this.startDots(); this.initSpotify(); setTimeout(() => this.startHeroTrail(), 60); }
 
   startDots() {
     const cv = this.dotsRef.current;
@@ -725,6 +769,9 @@ class Component extends DCLogic {
   }
 
   componentWillUnmount() {
+    clearTimeout(this._introT); clearTimeout(this._introT2);
+    if (this._introKey) window.removeEventListener('keydown', this._introKey);
+    document.body.removeAttribute('data-intro');
     if (this._lqRaf) cancelAnimationFrame(this._lqRaf);
     if (this._lqCleanup) this._lqCleanup();
     clearTimeout(this._typeT);
@@ -778,6 +825,13 @@ class Component extends DCLogic {
     const { cardOn, playing, progress, opened } = this.state;
     return {
       heroCursorRef: this.heroCursorRef,
+      introShow: !(this.state.introDone || this._introSkip),
+      introOpacity: this.state.introLeaving ? 0 : 1,
+      introPointer: this.state.introLeaving ? 'none' : 'auto',
+      introStarScale: this.state.introLeaving ? 16 : 1,
+      introStarOpacity: this.state.introLeaving ? 0 : 1,
+      introTextShift: this.state.introLeaving ? -14 : 0,
+      endIntro: this.endIntro,
       resetStickers: this.resetStickers,
       heroTrailRef: this.heroTrailRef,
       heroCursorOn: this.heroCursorOn,
